@@ -5,6 +5,9 @@ Usage
   python3 scripts/lint_prompt.py prompt.txt         # the fenced prompt, fences optional
   python3 scripts/lint_prompt.py < prompt.txt       # or on stdin
   python3 scripts/lint_prompt.py --json prompt.txt  # machine-readable
+  python3 scripts/lint_prompt.py --music-bleed prompt.txt
+      # only on a documented music-bleed repeat (video-prompting 12b): every
+      # statement of the music exclusion counts as ONE negation together
 
 What it decides and what it only shows
   Machine-counted: words · prohibition sentences (negations) · numerals outside the
@@ -52,6 +55,18 @@ PROHIBITION = re.compile(
 # written after a logged non-transfer counts once. The script cannot tell them
 # apart, so it reports both as CHECK and counts neither.
 REFERENCE_LINE = re.compile(r"^\s*@\w+")
+
+# The music exclusion (SKILL rule 10). On a documented music-bleed repeat the skill
+# admits two escalations (video-prompting 12b): the house restatement (once more in
+# POSITIVE LOCKS or the affected beat) and the vendor form (an enumerated audio
+# policy at the start and the end, after every shot on a multi-shot take). Both
+# state one exclusion several times, so with --music-bleed every sentence that
+# names music counts as one negation together; every other ban counts as before.
+# Without the flag a restatement fails, so the escalation is always a recorded
+# decision, never a silent one.
+MUSIC = re.compile(
+    r"\b(music|musical|BGM|score|soundtrack|instrumental|melody|melodies|synth|pad)\b", re.IGNORECASE
+)
 REFERENCE_BLOCKS = {"ACTIVE REFERENCES"}
 
 # Timecode forms the vendor documents (ch. 14): ranges "0–3 s", "0-3s", "0:00–0:08",
@@ -145,15 +160,15 @@ def sentences(text):
     return out
 
 
-def lint(raw):
+def lint(raw, music_bleed=False):
     text = strip_fences(raw)
     technique, blocks = split_blocks(text)
     report = {"technique": technique, "words": words(text)}
     findings = []
 
     # --- negations -------------------------------------------------------
-    counted, reference_clauses = [], []
-    blocks_with_ban = set()
+    counted, reference_clauses, music_statements = [], [], []
+    blocks_with_ban, blocks_with_music = set(), set()
     c_list_seen = False  # technique C: the terminal MUST NOT APPEAR list is ONE negation
     for idx, (label, body) in enumerate(blocks):
         if technique == "C" and label and MUST_NOT_APPEAR.search(label):
@@ -171,6 +186,10 @@ def lint(raw):
             if (label in REFERENCE_BLOCKS) or REFERENCE_LINE.match(s):
                 reference_clauses.append(s)
                 continue
+            if music_bleed and MUSIC.search(probe):
+                music_statements.append(s)
+                blocks_with_music.add(label if label else idx)
+                continue
             counted.append(s)
             blocks_with_ban.add(label if label else idx)
     if technique == "B":
@@ -181,9 +200,17 @@ def lint(raw):
         negations = len(blocks_with_ban) + (1 if c_list_seen else 0)
     else:
         negations = len(counted)
+    if music_statements and not (technique == "B" and blocks_with_music & blocks_with_ban):
+        # the music exclusion, however often the escalation states it; on B a block
+        # that already counts for another ban carries it without a second count
+        negations += 1
     report["negations"] = negations
+    report["music_bleed"] = music_bleed
+    report["music_statements"] = len(music_statements)
     for s in counted:
         findings.append(("negation", s))
+    for s in music_statements:
+        findings.append(("music exclusion (--music-bleed: all statements count as one negation)", s))
     for s in reference_clauses:
         findings.append(("CHECK reference-line clause (scoping = not counted; exclusion after a non-transfer = counts once)", s))
 
@@ -309,11 +336,14 @@ def lint(raw):
         fails.append("beats: " + timeline_note)
     report["fails"] = fails
     report["findings"] = findings
+    negation_note = ""
+    if music_bleed:
+        negation_note = " (music-bleed escalation: the music exclusion stated %d×, counted once)" % len(music_statements)
     report["lint_row"] = (
-        "words %d · negations %d/1 · numerals outside TC %d/0 · absolute measures %d/0 · "
+        "words %d · negations %d/1%s · numerals outside TC %d/0 · absolute measures %d/0 · "
         "double mentions %s · contradictions <read: 12h checks 1, 5, 6> · beats %s"
         % (
-            report["words"], negations, len(numerals), len(measures),
+            report["words"], negations, negation_note, len(numerals), len(measures),
             "none" if not doubles else "<CHECK %d>" % len(doubles),
             "complete" if timeline_ok and ranges else ("<CHECK: %s>" % timeline_note if ranges else "<CHECK: no timecodes>"),
         )
@@ -347,7 +377,7 @@ def main(argv):
     if not raw.strip():
         sys.stderr.write("lint_prompt: the prompt is empty\n")
         return 2
-    report = lint(raw)
+    report = lint(raw, music_bleed="--music-bleed" in argv)
     if as_json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
