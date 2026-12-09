@@ -6,9 +6,16 @@ Tags and confidence labels: legend in sources.md. The story comes from the USER 
 
 ## 23a. Story intake gate (run BEFORE offering structures)
 
-Check the user's story for filmable completeness — a lint, not a writing seminar:
-protagonist + concrete want? · engine (conflict, question, or tension that pulls forward)? · a turn (something changes irreversibly)? · an ending (even a direction)? · whose POV? · fits the target length? · premise — one sentence "X leads to Y" that the ending proves (23e Egri; bible section B2)?
-Gaps → targeted questions, grouped into the single intake message (SKILL Workflow 1). A gap the director leaves open, or a "just do it" / batch run: deliver 1–2 options labeled `PROPOSAL A/B — not canon` inside the deliverable (SKILL rule 14) — never fill a gap silently, never more than two options. A complete-enough story proceeds to container choice; structure gaps found later are paid in rendered takes, not in rewritten pages — catch them here.
+Check the user's story for filmable completeness — a lint, not a writing seminar. Seven items, always all seven:
+1. Protagonist and concrete want?
+2. Engine: the conflict, question or tension that pulls forward?
+3. Turn: what changes irreversibly?
+4. Ending, even only a direction?
+5. Whose POV?
+6. Does it fit the target length?
+7. Premise: one sentence "X leads to Y" that the ending proves (23e Egri; bible section B2)?
+
+An item counts as answered only when the user's own words answer it; an implied answer is asked as an assumption to confirm and marked `ASSUMED`. Gaps → targeted questions in the 23a order, grouped into the single intake message (W1 step 3 message shape). A gap the director leaves open, or a "just do it" / batch run: deliver 1–2 options labeled `PROPOSAL A/B — not canon` inside the deliverable (SKILL rule 14) — never fill a gap silently, never more than two options. A complete-enough story proceeds to container choice; structure gaps found later are paid in rendered takes, not in rewritten pages — catch them here.
 
 ## 23b. Classic containers
 
