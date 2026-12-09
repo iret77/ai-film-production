@@ -21,20 +21,44 @@ on:
 permissions:
   contents: write
 
+# Release chain: a running release is never cancelled; a second one waits.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    # Hang protection only; a run takes about 10 seconds.
+    timeout-minutes: 5
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Resolve tag
         id: meta
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "tag=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
+            echo "tag=${INPUT_TAG}" >> "$GITHUB_OUTPUT"
           else
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Check out the tag itself: a manual run would otherwise package the
+      # default branch under an old tag's name.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ steps.meta.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tag must be on main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::Tag ${{ steps.meta.outputs.tag }} is not on main. Releases come only from main."
+            exit 1
           fi
 
       - name: Build ai-film-production.skill
@@ -47,13 +71,14 @@ jobs:
           # `ai-film-production/` folder (the layout Claude's upload expects).
           # Repo-only machinery (git, CI, build artefacts), repo docs and the eval
           # suite are excluded — the skill loader reads only SKILL.md + references/;
-          # README, assets and evals are repo-facing.
+          # README, CONTRIBUTING, assets and evals are repo-facing.
           rsync -a \
             --exclude='.git' \
             --exclude='.github' \
             --exclude='*.zip' \
             --exclude='*.skill' \
             --exclude='README.md' \
+            --exclude='CONTRIBUTING.md' \
             --exclude='assets' \
             --exclude='evals' \
             --exclude='__pycache__' \
