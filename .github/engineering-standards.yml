@@ -1,0 +1,12 @@
+# Engineering-standards status of this repo. Schema: iret77/engineering-standards
+# (skills/repo-setup, section "Marker und Tier").
+status: applied
+tier: solo
+source: iret77/engineering-standards
+decided_on: 2026-12-09
+reviewed_on: 2026-12-09
+# Exception from the solo default: no ci-lint workflow and no branch protection
+# with ci-lint as a required check. The repo has two small workflows (release
+# packaging, issue progress) that change rarely, mostly through standards sync
+# PRs; a one-time check covers them. Owner decision 2026-12-09.
+reason: "No ci-lint workflow or required check: two small, rarely changed workflows; checked once with ci-lint --strict (v1.11.0) on 2026-12-09."
