@@ -106,7 +106,7 @@ What is deliberately NOT in this prompt, and why: no OPTICS/FOV, no camera dista
 | 1A | wide opening in stylized 3D | yellow | single-room interior at close range | positions locked by `@anchor_1A`; if scale breaks, open on the medium and arrive at the wide by transition (pixar-look §10) |
 
 ## 3c. Production take of S1 (W3 step 6) — same prompt, new settings row
-The draft batch sits (§5: TK03 approved at 720p), so the production take is a NEW generation of the locked §3b prompt at target resolution and the planned duration — same Render ID, new settings row (SKILL rule 13; W3 step 6) — never a `video_extension` of the draft take. The prompt text is the §3b block verbatim; only the rows below differ from the §3b slate.
+The draft batch sits (§5: TK03 approved at 720p), so the production take is a NEW generation of the locked §3b prompt at target resolution and the planned duration — same Render ID, new settings row (SKILL rule 13; W3 step 6) — never a `video_extension` of the draft take. Draft mode did not exist at this route's receipt (`HF-WEB@2026-09-04`; Higgsfield added it on 2026-09-22), so this is a new roll: it is approved again on its own, and the approved TK03 is not carried over (on a Draft-mode route the Draft→Final render of TK03 would be the production take, rule 13). The prompt text is the §3b block verbatim; only the rows below differ from the §3b slate.
 | Row | Content |
 |---|---|
 | Render ID | `LIGHTCAT_1A__HF-SD25__T2V__P01` (unchanged: rerunning the same text yields new Take IDs, never a new P — production-bible 22e) |
