@@ -2,9 +2,9 @@
 
 **Contents — read only the part the routing row names:** preamble (packages, cap, Verify-line and `[edit]` rule) · selection index (brief signal → shortlist → constraint filter) + recipe roster · director recipes (one `###` heading each — read only the one chosen) · DoP signatures · harmony map. A recipe's camera, lens, light and colour values are look controls the project steers deliberately (SKILL rule 7), never per-prompt boilerplate.
 
-Optional starting points, NOT a replacement for film-craft.md — each recipe combines composition, camera, editing, light, color, and timing into one coherent package a project can adopt and adapt. Tags and confidence labels: legend in sources.md. Legally these are aesthetic lineages ("References in spirit, fully original execution" — the established formula, platforms-models ch. 13b); never reproduce protected characters, titles-as-content, or scenes. Offer recipes when the user wants a fast style decision. Package cap (the only cap in this file): ONE director recipe (the *structure package* — not the story container of ch. 23) + at most ONE DoP signature = two packages max, one dominant. Never two director recipes side by side — a user naming two directors is routed to synthesis (index step 6: one base, deviations from the other). Villeneuve + Deakins counts as ONE package (Villeneuve embeds the Deakins grammar, see its recipe). Recipe Editing lines describe the NLE assembly; the in-take rules (renderability §5 camera & cut rules, production-pipeline ch. 7 dialogue locks) apply INSIDE every generation regardless of recipe — a recipe may change what you cut between, never what one take is allowed to do.
+Optional starting points, NOT a replacement for film-craft.md — each recipe combines composition, camera, editing, light, color, and timing into one coherent package a project can adopt and adapt. Tags and confidence labels: legend in sources.md. Legally these are aesthetic lineages ("References in spirit, fully original execution" — the established formula, platforms-models ch. 13b); never reproduce protected characters, titles-as-content, or scenes. Offer recipes when the user wants a fast style decision. Package cap (the only cap in this file, because stacked style packages average into drift, style-control §6 meta rule): ONE director recipe (the *structure package* — not the story container of ch. 23) + at most ONE DoP signature = two packages max, one dominant. Never two director recipes side by side — a user naming two directors is routed to synthesis (index step 6: one base, deviations from the other). Villeneuve + Deakins counts as ONE package (Villeneuve embeds the Deakins grammar, see its recipe). Recipe Editing lines describe the NLE assembly; the in-take rules (renderability §5 camera & cut rules, production-pipeline ch. 7 dialogue locks) apply INSIDE every generation regardless of recipe — a recipe may change what you cut between, never what one take is allowed to do.
 
-Format per recipe: Feels like → Composition · Camera · Editing · Light · Color · Timing · Sound cue · Best for · Verify. The **Verify line is the reroll gate**: binary checks to run against generated stills/takes before accepting a result as on-style — a shot that fails its Verify checks is off-recipe even if it looks good. Checks on cut order, VO, score, cross-cutting or transitions are ASSEMBLY checks — tagged `[edit]`; they run at the NLE stage (W9 close) and never gate a reroll. Every Verify line keeps at least three take-level checks. Sound cue = score/needle-drop direction for post (SKILL rule 10); only diegetic sound enters a prompt.
+Format per recipe: Feels like → Composition · Camera · Editing · Light · Color · Timing · Sound cue · Best for · Verify. The **Verify line is the reroll gate**: binary checks to run against generated stills/takes before accepting a result as on-style — a shot that fails its Verify checks is off-recipe; flag it, and the director decides whether to keep it as a deliberate deviation (decision log). Checks on cut order, VO, score, cross-cutting or transitions are ASSEMBLY checks — tagged `[edit]`; they run at the NLE stage (W9 close) and never gate a reroll. Every Verify line keeps at least three take-level checks. Sound cue = score/needle-drop direction for post (SKILL rule 10); only diegetic sound enters a prompt.
 
 ## Selection index: brief → recipe
 
@@ -209,7 +209,7 @@ Dusk and flame as primary sources: candlelight that actually models, blue-hour s
 
 ## Harmony map: which packages combine
 
-Real-world partnerships are the proof that these pairings work — directors keep their DoPs because structure and image philosophy complete each other. Use the documented pairs as safe defaults, the cross-pairings as informed experiments, and respect the clash list.
+Real-world partnerships are the proof that these pairings work — directors keep their DoPs because structure and image philosophy complete each other. Offer the documented pairs as safe proposals, the cross-pairings as informed experiments, and name the tensions below before combining.
 
 **Documented partnerships (safe defaults):**
 | Director recipe | DoP signature | Why it harmonizes |
@@ -237,7 +237,7 @@ Real-world partnerships are the proof that these pairings work — directors kee
 - Kurosawa motion × Kamiński combat realism — weather-blown war epics with blown-highlight grit.
 - Anderson symmetry × Storaro color — heightened storybook theatricality (dose it; two maximalists).
 
-**Clashes (don't combine):**
+**Tensions (name the cost, the director decides; a deliberate combination goes into the bible):**
 - Lubezki natural-light flow × Fincher/Kubrick control — improvised light against surgical structure contradicts both.
 - Storaro theatricality × Greengrass/UGC verité — ideological color dies in found-footage logic.
 - Willis darkness × Miyazaki/Pixar family warmth — buried eyes against readable faces.
