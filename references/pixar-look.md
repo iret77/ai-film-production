@@ -14,13 +14,13 @@ Look bible for Pixar/3D-stylized projects. Rule-oriented; tags and confidence la
 🟢 **Every shape is a symbol:** round = safe/warm, angular = threat.
 
 ## 3. Color
-🟢 **Color scripts are a mandatory document:** sequential paintings mapping light/color/mood per story beat — published by Pixar itself. (The Art of Pixar: The Complete Color Scripts)
+🟢 **Color scripts are Pixar's planning document:** sequential paintings mapping light/color/mood per story beat, published by Pixar itself. Offer one; whether the project uses it is the director's call (bible). (The Art of Pixar: The Complete Color Scripts)
 🟢 **Saturation dramaturgy, not just hue:** Up runs high saturation while Ellie lives; desaturation to near-grayscale for grief and looming threat. (Nierva) Muted palettes are Pixar-conform when they follow a deliberate emotional curve (Ratatouille: pastel/sepia after Degas/Monet).
 
 ## 4. Light
 🟢 **Sharon Calahan's four criteria** (SIGGRAPH-anchored): light must (1) guide the eye, (2) support the story emotion, (3) keep continuity, (4) add beauty to the composition.
 🟢 **Explicit anti-physics stance:** "purely natural or physically correct lighting is often not interesting enough to create drama." (Calahan, SIGGRAPH 1996)
-🟢 **Character light convention:** strong rim on the shoulders, soft light on the face — avoid hard direct light on faces. (Pixar lighting artists)
+🟢 **Character light convention:** strong rim on the shoulders, soft light on the face, hard direct light on faces avoided. (Pixar lighting artists)
 
 ## 5. Camera
 🟢 **Real lenses including curated imperfection.** Lens character (flares, distortion, focus breathing, deliberate "mistakes" in zooms/framing) creates the feeling of being filmed — but Pixar deliberately dials real artifacts DOWN where they look bad in CG. Detail evidence: case study WALL-E (§6c).
@@ -38,8 +38,8 @@ Look bible for Pixar/3D-stylized projects. Rule-oriented; tags and confidence la
 ## 7. Prompt consequences (checklist for script/prompt writers)
 1. **Shape language as symbol — characters and hero props:** round = safe/warm, angular = threat; rounded default, edges as designed exceptions. **Environments:** rounded OR faceted/planar, prompted as a deliberate mix; the style invariant is flat graphic color separation + clean readable silhouettes, not roundness (§9 refinements).
 2. **Idealized-not-photoreal vocabulary** — "caricatured, idealized, believable", never "photorealistic".
-3. **Color script per block** with two columns: temperature + saturation (saturation curve = emotion curve).
-4. **Motivated but emotional light** — write 'rim on shoulders, soft face light' once into the style contract and the character/anchor STILL prompts; in video prompts the anchor carries it — restate only as a deliberate look control; drama before correctness.
+3. **Color script per block**, when the director wants one (§3): two columns, temperature + saturation (Pixar's convention: saturation curve = emotion curve).
+4. **Motivated but emotional light** — Pixar's character convention (§4) is the crew's proposal; once the director accepts it, write 'rim on shoulders, soft face light' once into the style contract and the character/anchor STILL prompts; in video prompts the anchor carries it — restate only as a deliberate look control; drama before physical correctness is the Pixar stance (§4).
 5. **Lens character only as a deliberate look control** — when the look wants a filmed feel, ONE sentence (soft flares, gentle DoF breathing), once, listed in `Crew choices` (SKILL rule 7); by default the optics are the model's (figure-anchored stills and motion; not for the §9 figure-less method).
 6. **Macro-DoF grammar** for miniature/small-creature worlds (sequence-wide, not punctual).
 7. **Scale-for-wonder license** for celestial objects; painterly texture before physics.
@@ -113,7 +113,7 @@ The flat look then survives the dark palette that would otherwise destroy it. Wh
 🟢 **Proven refinements:**
 - **"Everything round" is wrong:** the look does not require uniformly round forms. Angular, pointed, faceted, planar silhouettes are fully style-conform — the look comes from flat graphic color separation and clean silhouettes, not from roundness. Prompt shapes as a deliberate mix (pointed spires, planar faces, faceted blocks, some softer forms).
 - **Separate silhouette from surface — and SCOPE the line, or it becomes a global material rule [PP]:** demand angular/faceted silhouettes AND flat graphic surfaces at the same time, so faceted material doesn't tip into PBR via realistic shading. ⚠️ **Scoping bug, documented:** the refinement is about the SILHOUETTE of the scene's large forms. Written bare, "faceted, but every facet a flat colour plane" reads as a material instruction — an agent files it into the prompt's material block and the run comes back with a facetted low-poly tiled FLOOR. Always carry the scope with the line: **"the large [forms] read faceted in silhouette — faceted, but every facet a flat colour plane, like a low-poly gemstone in an animated feature; ground and floor surfaces stay smooth and unfaceted."** Never write the faceting clause on its own, and never next to a material list (contradiction lint, image-model-logic 24b item 2).
-- **Force monumental scale explicitly** (towering, seen from a very small observer's viewpoint) or the world reads too small.
+- **State the intended scale explicitly**, or the model renders the world too small: for a monumental world, towering forms seen from a very small observer's viewpoint; the scale and viewpoint are the director's.
 - **Key sky objects (e.g. a moon) as a clearly readable disc** with soft surface shading and a clean round edge — otherwise the model renders only a vague glow.
 
 ## 10. Case study: "Passport Rush", Higgsfield's own hybrid previs-to-AI stylized short (Sep 2026) [H-off, P23, P70]
