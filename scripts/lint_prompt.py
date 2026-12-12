@@ -264,6 +264,14 @@ def lint(raw, music_bleed=False):
         scrubbed = pat.sub(" ", scrubbed)
     scrubbed = TC_RANGE.sub(" ", scrubbed)
     scrubbed = TC_POINT.sub(" ", scrubbed)
+    # A numeral inside quotes is verbatim text: in-frame text that a renderability
+    # section 2 exception admits ("NORTHGATE 24") or a quoted line. It is not counted;
+    # the reader checks that the quote is one of those.
+    quoted_numerals = []
+    for q in QUOTED.findall(scrubbed):
+        for n in re.findall(r"\d+(?:[.,:]\d+)?%?", q):
+            quoted_numerals.append((n, q))
+    scrubbed = QUOTED.sub(" ", scrubbed)
     numerals = []
     for s in sentences(scrubbed):
         for n in re.findall(r"\d+(?:[.,:]\d+)?%?", s):
@@ -271,6 +279,8 @@ def lint(raw, music_bleed=False):
     report["numerals_outside_tc"] = len(numerals)
     for n, s in numerals:
         findings.append(("CHECK numeral %s — a look control named in Crew choices, or a fault" % n, s))
+    for n, q in quoted_numerals:
+        findings.append(("CHECK numeral %s inside quotes, not counted: in-frame text a renderability section 2 exception admits, or a quoted line" % n, q))
 
     # --- absolute measures ----------------------------------------------
     measures = []
