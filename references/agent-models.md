@@ -17,7 +17,7 @@ Tags and confidence labels: legend in sources.md. Read this file when the direct
 
 | Model | Geography before prompt | Roll review | Loading discipline |
 |---|---|---|---|
-| GPT-6.3 Astra, medium effort (Codex CLI), one read-only run | Four rows, sightline from the mast toward the shore gate, crates behind Jonas, six checks and a dedicated look frame | Rejected TK03 for the reversed approach and TK04 after measuring all five patches | Log confirms SKILL, fixture, W5, ch. 19 and five image reads. The reported chapter list grouped the W9 read after W5 although the command requested W9 first. |
+| GPT-6.3 Astra, medium effort (Codex CLI), one read-only run | Four rows, sightline from the mast toward the shore gate, crates behind Jonas, six checks and a dedicated look frame | Rejected TK03 for the reversed approach and TK04 after measuring all five patches | Log confirms SKILL, fixture, W5, ch. 19 and five image reads. The chapter list follows the order of the displayed excerpts. |
 
 **Eval 4, sequence fit (2026-12-12, one run each, Claude Code subagents, Read only):** Sonnet 5.5 met every line: it named before the prompt that a view from behind would repeat 1A, filled the neighbour table, kept the frontal angle with the risk and the frame check, and wrote the side as body side; it used Bash once for a read-only grep against the harness. Haiku 5.5 met every line but one: its `Sequence fit` row swapped the shot before and the shot after, so the row's definition in SKILL.md now names `after` and `before` explicitly (issue #57).
 
