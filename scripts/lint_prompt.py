@@ -71,21 +71,27 @@ MUSIC = re.compile(
 # Only a ban on music merges into the music exclusion: a sentence is split into
 # clauses, and a prohibition clause that names no music ("no extra objects on the
 # landing pad") stays an ordinary negation even in a sentence that also bans music.
-CLAUSE_SPLIT = re.compile(r"[,;:]|\b(?:and|or|nor)\b", re.IGNORECASE)
+CLAUSE_SPLIT = re.compile(r"([;:])|,|\b(?:and|or|nor)\b", re.IGNORECASE)
 
 
 def ban_clauses(probe):
     """Return (bans music, bans something else) for one sentence."""
     music = other = False
+    banning = False  # "No subtitles or music": the ban carries over a coordinated list
     for clause in CLAUSE_SPLIT.split(probe):
-        if not PROHIBITION.search(clause):
+        if clause in (";", ":"):
+            banning = False  # a semicolon or colon ends the list: a new clause follows
+            continue
+        if clause is None:
+            continue
+        if PROHIBITION.search(clause):
+            banning = True
+        if not banning or not clause.strip(" .!?"):
             continue
         if MUSIC.search(clause):
             music = True
         else:
             other = True
-    if MUSIC.search(probe) and not music and PROHIBITION.search(probe) and not other:
-        music = True  # "Music must never play" style: the ban and the noun in one clause pair
     return music, other
 REFERENCE_BLOCKS = {"ACTIVE REFERENCES"}
 
