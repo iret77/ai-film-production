@@ -85,8 +85,8 @@ Constraints (ch. 14b): source ≤20 s recommended, 1–5 refs; edits bill the so
 3. **Four checks; a changed shot that fails one is not rendered as a crew choice.**
    - **No repeat:** it does not share both camera position and movement with any other shot of the scene. A deliberate repeat (a bookend, a motif) ships only when the canon or the director asks for it.
    - **No redone beat:** it does not show the character arriving somewhere, picking something up or putting something down that an earlier shot has already completed.
-   - **Joins in:** it starts from the end state of the shot before (place, posture, prop state).
-   - **Hands over:** it ends in the start state of the shot after (place, posture, prop state, screen direction).
+   - **Joins in:** on a continuous cut it starts from the end state of the shot before (place, posture, prop state); where the shot board plans another cut there (an ellipsis, a time jump, a match cut), it meets that cut's contract instead (renderability §2 continuous approach; film-craft §4).
+   - **Hands over:** on a continuous cut it ends in the start state of the shot after (place, posture, prop state, screen direction); on a planned ellipsis or other transition it meets that cut's contract instead.
 4. **When a rescue and the fit collide.** If every angle that would lower a risk fails a check, the choice is no longer craft-fillable: put it to the director as a PROPOSAL with the options (SKILL rule 14). With questions ruled out, keep the angle that fits the sequence, keep the risk, rely on the frame check and rerolls, and say so in `Crew choices` and the risk register.
 5. **Slate and report.** The Render Slate carries the `Sequence fit` row (SKILL.md). After approval, tell the director in one line what the changed shot now shows that the replaced one did not, and what it no longer shows.
 6. **Review three-up.** The new take's contact sheet is judged next to the last frame of the take before and the first frame of the take after (post-audio-legal ch. 19); the verdict names both joins and whether the shot repeats another one.
