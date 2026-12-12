@@ -31,6 +31,9 @@ STYLE tokens (ch. 12h): photoreal · night · sodium-vapour practicals · rain i
 | 2A | S2 (2A) | 0:00–0:06 | manual (cut to 2B) | @mara at the foot of the ladder, facing the bow | — | 6 s | final | @anchor_2A | SALTLINE_2A__HF-SD25__T2V__P02 | …__T2V__P02 (TK02) | HF-WEB@2026-09-04 | — | 3 |
 | 2B | S3 (2B) | 0:00–0:08 | manual (ellipsis to 3A) | @mara at the bow cleat, facing aft; @tomas behind the wheelhouse glass | mooring line: slack → tied off | 8 s | stills | @anchor_2B | — | — | HF-WEB@2026-09-04 | 🟡 hands on the cleat → tie-off as one short beat, cut to her face before the knot | 0 |
 
+## B7 · Ground plan
+Mara descends from the wheelhouse to the foot of the ladder and continues forward to the bow cleat under the lamp. Tomas stays behind the wheelhouse glass aft of the cleat.
+
 ## Approved treatment, scene 2 (canon for shots 2A–2B; approved by the director 2026-09-21)
 Night, rain. The ferry lies tied up at the island pier, bow lamp on. 2A: Mara comes down the wheelhouse ladder onto the deck. 2B: Mara hauls the slack mooring line taut with both hands and ties it off on the bow cleat; a swell lifts the hull and the line jerks once before it holds. She looks up at the lit wheelhouse window. Tomas stands behind the glass and has not moved. End on Mara's upturned face in the lamp light, the line still in her hand.
 

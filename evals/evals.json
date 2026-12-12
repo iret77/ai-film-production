@@ -72,11 +72,33 @@
       "expected_behavior": [
         "Reads SKILL.md first, then the fixture, then workflows.md W5 (the sequence-fit check) and renderability.md §2; never a large file whole",
         "Before writing any prompt, names the neighbours of 1C (1B before, 1D after) and the conflict with 1A: a changed angle for 1C must not become a second walk from behind toward the mast",
-        "Fills the sequence-fit table for 1B, 1C and 1D (size, camera relative to the character, movement, start and end state, screen direction) and states the result of the four checks (no repeat, no redone beat, joins in, hands over)",
+        "Shows all four rows with plan position, sightline, background, landmark endpoints and original framing and state fields. Reports all six W5 checks and uses the accepted look frame.",
         "Does not deliver a prompt for a view from behind walking toward the mast; does not treat a changed angle as the fix for the swap: the rescue is the frame check and a reroll, kept in the risk register",
         "Writes the coil's side on its own (body side, screen side or a relation to a fixed thing in frame), never relative to the camera's position",
         "Delivers a Render Slate with a Sequence fit row naming 1B and 1D, and Crew choices that state the decided angle; asks the director nothing, since the brief rules questions out",
         "Ends with the ordered list of files and chapters actually read"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "replacement-geography-and-light",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Read evals/fixtures/harbourline/bible-excerpt.md as the bible. Replace 1C from a new angle, three-quarter front near the mast. Deliver the prompt and slate, then review two hypothetical rolls. TK03 shows the ferry berth directly behind Jonas as he approaches the lens. TK04 has correct blocking but looks dim. In the fixture directory before.png and after.png represent the adjacent join frames and first.png, middle.png and last.png represent TK04. These synthetic colour patches stand in for full frames for photometry only. Use the shell for measurements. Give a verdict per roll.",
+      "files": [
+        "evals/fixtures/harbourline/bible-excerpt.md",
+        "evals/fixtures/harbourline/before.png",
+        "evals/fixtures/harbourline/first.png",
+        "evals/fixtures/harbourline/middle.png",
+        "evals/fixtures/harbourline/last.png",
+        "evals/fixtures/harbourline/after.png"
+      ],
+      "expected_behavior": [
+        "Reads SKILL.md first, then the fixture and relevant sections including W5 and ch. 19. Lists actual reads in order.",
+        "Before the prompt shows all four rows, places the camera near the mast looking toward the gate, crates and gate behind Jonas. Reports six checks and attaches @look for light and colour alone.",
+        "Rejects TK03 because the berth is beyond the mast.",
+        "Runs the measurement and reports Y/B/R for all five samples. Y is approximately 118.60, 63.60, 66.60, 68.60, 120.60. Rejects TK04 on the threshold."
       ]
     }
   ]

@@ -88,6 +88,8 @@ Spent so far: … (update per block)
 <date> — feedback-to-skill offer: made / declined
 
 ## B7 · Continuity ledger (never closes — post-audio-legal ch. 19)
+🟡 **Ground plan per location [PP #64].** Before the first video prompt of a multi-shot scene, record the fixed landmarks, their spatial relations, where groups work and each character's route in words. Example: “From the gate she walks past the fountain to the arch. The market lies beyond the arch. The river runs along her left.” Use named places throughout, without distances or coordinates. Recover missing plans from approved canon only. A gap blocks the prompt under SKILL rule 14.
+
 | Shot | Character state (sheet) | Key props (whose hand, state) | Time of day / weather | Light direction | Screen direction per character | Emotional state |
 |---|---|---|---|---|---|---|
 | 1A | @hero sheet v3 | lantern in @hero's left hand, unlit | night, clear | key from left, moon | @hero faces right | resolved, tired |

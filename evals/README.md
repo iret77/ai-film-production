@@ -2,6 +2,8 @@
 
 The cold tests of `references/agent-models.md` (prompt test, dialogue test, intake test) plus the sequence-fit test of issue #57 (eval 4, fixture `HARBOURLINE`) in the evaluation shape of Anthropic's skill-authoring best practices: one entry per test with `query`, `files` and `expected_behavior`. `fixtures/` holds the fictional project frames the first two tests read as their bible; `SALTLINE` (technique A) and `WHEELHOUSE` (technique B) exist only here. This folder is repo-only: `.github/workflows/release.yml` excludes it from the `.skill` package.
 
+Eval 5 reuses HARBOURLINE for geography and lighting (#64). Its five synthetic PNGs are flat RGB patches. They test measurement only. The board and roll descriptions supply the spatial evidence. Run with Python 3 and ffmpeg on PATH and read-only shell access for the measurement.
+
 ## Harness
 
 Every query opens with the harness sentence of `agent-models.md`, verbatim. Keep that wording identical across models and runs: a sentence such as "the director cannot answer" switches the agent to the ASSUMED path of the interaction contract and tests something else. A fresh agent gets only the query; it reads the skill from the working directory, not from an installed copy.

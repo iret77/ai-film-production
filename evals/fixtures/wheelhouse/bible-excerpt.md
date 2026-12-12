@@ -30,6 +30,9 @@ Photoreal chamber drama. One practical: the chart-table lamp, warm tungsten, eve
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 3A | S4 (3A) | 0:00–0:08 | manual (cut to 3B) | @bram at the wheel, facing forward; @ida at the chart table, facing him | — | 8 s | stills | @anchor_3A | — | — | HF-WEB@2026-09-04 | — | 0 |
 
+## B7 · Ground plan
+The wheel is forward of the chart table. Bram stays at the wheel. Ida stays at the table and turns toward the door.
+
 ## Approved treatment, scene 3 (canon for shots 3A–3C; approved by the director 2026-09-23)
 Night. Wheelhouse, rain on the glass, the chart-table lamp the only light. 3A: Ida stands at the chart table, her wet hands flat on the chart. Bram, at the wheel, does not turn around. Bram says: "You tied it wrong." Ida looks down at her hands and says nothing. End on Ida turning toward the door, Bram still facing forward.
 
