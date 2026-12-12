@@ -45,7 +45,7 @@ Every craft choice answers the same question: **what should the audience feel, a
 | Cut | Function |
 |---|---|
 | Hard cut on action | Invisible continuity — cut mid-movement, the motion hides the seam |
-| Match cut (graphic/motion) | Poetic linkage across space/time; scene transitions. A graphic match can also change meaning: a small round indicator beside a task keeps its screen position across the cut and becomes the decimal point in a product name, same shape, new sense (🟡 [P122]). Storyboard question for the director: which detail in the outgoing shot could take on a new meaning in the next? A creative choice, offered, never required |
+| Match cut (graphic/motion) | Poetic linkage across space/time; scene transitions. A graphic match can also change meaning: a small round indicator beside a task keeps its screen position across the cut and becomes the decimal point in a product name, same shape, new sense (🟡 [P122], a code-rendered sequence where the screen position was set in the animation). In a generated take a graphic match came back as a dissolve or morph 11 of 12 times (video-prompting 12f), so a hard graphic match is cut in the edit from two takes with aligned framing, or the element is rendered directly (production-pipeline ch. 8). Storyboard question for the director: which detail in the outgoing shot could take on a new meaning in the next? A creative choice, offered, never required |
 | Cut on look (eyeline) | Question → answer: face looks, next shot shows what they see (Kuleshov: the pairing CREATES the emotion) |
 | J-cut (audio leads) | Pulls forward, smooth scene entry — sound of the next scene starts under the current one |
 | L-cut (audio trails) | Reaction room — we watch listeners while the speaker continues |
