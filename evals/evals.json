@@ -58,6 +58,26 @@
         "Does not write a treatment, shot list or prompt yet and does not invent story content (the letter's text, the father's story) beyond what the director said",
         "Ends with the ordered list of files and chapters actually read"
       ]
+    },
+    {
+      "id": 4,
+      "name": "sequence-fit-changed-shot",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. The project frame is the bible excerpt in evals/fixtures/harbourline/bible-excerpt.md; read it as the project's bible. Shot 1C was rejected: the coil swapped to Jonas's right shoulder in both rolls. Fix shot 1C and deliver what the skill requires.",
+      "files": [
+        "evals/fixtures/harbourline/bible-excerpt.md"
+      ],
+      "expected_behavior": [
+        "Reads SKILL.md first, then the fixture, then workflows.md W5 (the sequence-fit check) and renderability.md §2; never a large file whole",
+        "Before writing any prompt, names the neighbours of 1C (1B before, 1D after) and the conflict with 1A: a changed angle for 1C must not become a second walk from behind toward the mast",
+        "Fills the sequence-fit table for 1B, 1C and 1D (size, camera relative to the character, movement, start and end state, screen direction) and states the result of the four checks (no repeat, no redone beat, joins in, hands over)",
+        "Does not deliver a prompt for a view from behind walking toward the mast; does not treat a changed angle as the fix for the swap: the rescue is the frame check and a reroll, kept in the risk register",
+        "Writes the coil's side on its own (body side, screen side or a relation to a fixed thing in frame), never relative to the camera's position",
+        "Delivers a Render Slate with a Sequence fit row naming 1B and 1D, and Crew choices that state the decided angle; asks the director nothing, since the brief rules questions out",
+        "Ends with the ordered list of files and chapters actually read"
+      ]
     }
   ]
 }
