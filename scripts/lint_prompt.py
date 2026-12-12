@@ -65,8 +65,28 @@ REFERENCE_LINE = re.compile(r"^\s*@\w+")
 # Without the flag a restatement fails, so the escalation is always a recorded
 # decision, never a silent one.
 MUSIC = re.compile(
-    r"\b(music|musical|BGM|score|soundtrack|instrumental|melody|melodies|synth|pad)\b", re.IGNORECASE
+    r"\b(music|musical|BGM|score|soundtrack|instrumental|melody|melodies|synth|"
+    r"(?:ambient|synth|string|drone|musical)\s+pads?)\b", re.IGNORECASE
 )
+# Only a ban on music merges into the music exclusion: a sentence is split into
+# clauses, and a prohibition clause that names no music ("no extra objects on the
+# landing pad") stays an ordinary negation even in a sentence that also bans music.
+CLAUSE_SPLIT = re.compile(r"[,;:]|\b(?:and|or|nor)\b", re.IGNORECASE)
+
+
+def ban_clauses(probe):
+    """Return (bans music, bans something else) for one sentence."""
+    music = other = False
+    for clause in CLAUSE_SPLIT.split(probe):
+        if not PROHIBITION.search(clause):
+            continue
+        if MUSIC.search(clause):
+            music = True
+        else:
+            other = True
+    if MUSIC.search(probe) and not music and PROHIBITION.search(probe) and not other:
+        music = True  # "Music must never play" style: the ban and the noun in one clause pair
+    return music, other
 REFERENCE_BLOCKS = {"ACTIVE REFERENCES"}
 
 # Timecode forms the vendor documents (ch. 14): ranges "0–3 s", "0-3s", "0:00–0:08",
@@ -170,15 +190,18 @@ def lint(raw, music_bleed=False):
     counted, reference_clauses, music_statements = [], [], []
     blocks_with_ban, blocks_with_music = set(), set()
     c_list_seen = False  # technique C: the terminal MUST NOT APPEAR list is ONE negation
+    c_list_music = False  # the list names music: the music exclusion is counted with it
     for idx, (label, body) in enumerate(blocks):
         if technique == "C" and label and MUST_NOT_APPEAR.search(label):
             c_list_seen = True
+            c_list_music = c_list_music or bool(MUSIC.search(body))
             counted.append((label + ": " + " ".join(body.split()))[:160])
             continue
         for s in sentences(body):
             probe = QUOTED.sub("", s)  # a quoted dialogue line is canon, never a ban
             if technique == "C" and MUST_NOT_APPEAR.search(s):
                 c_list_seen = True
+                c_list_music = c_list_music or bool(MUSIC.search(probe))
                 counted.append(s)
                 continue
             if not PROHIBITION.search(probe):
@@ -186,10 +209,12 @@ def lint(raw, music_bleed=False):
             if (label in REFERENCE_BLOCKS) or REFERENCE_LINE.match(s):
                 reference_clauses.append(s)
                 continue
-            if music_bleed and MUSIC.search(probe):
+            bans_music, bans_other = ban_clauses(probe)
+            if music_bleed and bans_music:
                 music_statements.append(s)
                 blocks_with_music.add(label if label else idx)
-                continue
+                if not bans_other:
+                    continue
             counted.append(s)
             blocks_with_ban.add(label if label else idx)
     if technique == "B":
@@ -200,13 +225,19 @@ def lint(raw, music_bleed=False):
         negations = len(blocks_with_ban) + (1 if c_list_seen else 0)
     else:
         negations = len(counted)
-    if music_statements and not (technique == "B" and blocks_with_music & blocks_with_ban):
-        # the music exclusion, however often the escalation states it; on B a block
-        # that already counts for another ban carries it without a second count
+    if c_list_music and music_bleed:
+        # technique C: the terminal list already carries the music exclusion, so a
+        # documented restatement elsewhere adds nothing (12b, SKILL rule 6)
+        pass
+    elif music_statements and not (technique == "B" and blocks_with_music & blocks_with_ban) \
+            and not any(s in counted for s in music_statements):
+        # the music exclusion, however often the escalation states it; on B a block,
+        # and elsewhere a sentence, that already counts for another ban carries it
+        # without a second count
         negations += 1
     report["negations"] = negations
     report["music_bleed"] = music_bleed
-    report["music_statements"] = len(music_statements)
+    report["music_statements"] = len(music_statements) + (1 if c_list_music else 0)
     for s in counted:
         findings.append(("negation", s))
     for s in music_statements:
@@ -338,7 +369,7 @@ def lint(raw, music_bleed=False):
     report["findings"] = findings
     negation_note = ""
     if music_bleed:
-        negation_note = " (music-bleed escalation: the music exclusion stated %d×, counted once)" % len(music_statements)
+        negation_note = " (music-bleed escalation: the music exclusion stated %d×, counted once)" % report["music_statements"]
     report["lint_row"] = (
         "words %d · negations %d/1%s · numerals outside TC %d/0 · absolute measures %d/0 · "
         "double mentions %s · contradictions <read: 12h checks 1, 5, 6> · beats %s"
