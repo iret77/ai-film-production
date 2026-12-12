@@ -1,6 +1,6 @@
 # Evals: the cold tests as files
 
-The three cold tests of `references/agent-models.md` (prompt test, dialogue test, intake test) in the evaluation shape of Anthropic's skill-authoring best practices: one entry per test with `query`, `files` and `expected_behavior`. `fixtures/` holds the fictional project frames the first two tests read as their bible; `SALTLINE` (technique A) and `WHEELHOUSE` (technique B) exist only here. This folder is repo-only: `.github/workflows/release.yml` excludes it from the `.skill` package.
+The cold tests of `references/agent-models.md` (prompt test, dialogue test, intake test) plus the sequence-fit test of issue #57 (eval 4, fixture `HARBOURLINE`) in the evaluation shape of Anthropic's skill-authoring best practices: one entry per test with `query`, `files` and `expected_behavior`. `fixtures/` holds the fictional project frames the first two tests read as their bible; `SALTLINE` (technique A) and `WHEELHOUSE` (technique B) exist only here. This folder is repo-only: `.github/workflows/release.yml` excludes it from the `.skill` package.
 
 ## Harness
 

@@ -77,6 +77,20 @@ Constraints (ch. 14b): source ≤20 s recommended, 1–5 refs; edits bill the so
 | A dub leaves source-language speech or swaps voices | the full translated dialogue plus a per-character timeline; the vendor's example also states acceptance criteria, a meta line the ch. 12h ban otherwise excludes (🟡, untested here) |
 | A JPG reference is rejected (HTTP 400) | convert CMYK or 4:2:2/4:4:4 JPGs: `ffmpeg -i in.jpg -pix_fmt yuvj420p fixed.jpg`, or use PNG |
 
+**Changed shot in an existing sequence: the sequence-fit check** (SKILL rules 8 and 14, checklist steps 1 and 7; issue #57). Applies every time one shot of a sequence that already has takes is changed: a rule-8 rescue, a repair by new generation, a re-render, a new angle. A changed angle that passed the frame check alone once repeated the scene's first shot (a second walk from behind toward the same landmark) and was found only by the director in the cut [PP 2026-12].
+1. **Read the neighbours before the prompt.** The shot-board rows of the shot before and the shot after, and where the files can be reached, the last frame of the take before and the first frame of the take after (post-audio-legal ch. 19 commands). No prompt for the changed shot before this.
+2. **Fill the sequence-fit table**, one row each for the shot before, the changed shot and the shot after:
+   `| Shot | Size | Camera relative to the character | Movement (from, to) | Start state | End state | Screen direction |`
+   Camera relative to the character is one of: behind, three-quarter behind, profile, three-quarter front, front, high, low.
+3. **Four checks; a changed shot that fails one is not rendered as a crew choice.**
+   - **No repeat:** it does not share both camera position and movement with any other shot of the scene. A deliberate repeat (a bookend, a motif) ships only when the canon or the director asks for it.
+   - **No redone beat:** it does not show the character arriving somewhere, picking something up or putting something down that an earlier shot has already completed.
+   - **Joins in:** it starts from the end state of the shot before (place, posture, prop state).
+   - **Hands over:** it ends in the start state of the shot after (place, posture, prop state, screen direction).
+4. **When a rescue and the fit collide.** If every angle that would lower a risk fails a check, the choice is no longer craft-fillable: put it to the director as a PROPOSAL with the options (SKILL rule 14). With questions ruled out, keep the angle that fits the sequence, keep the risk, rely on the frame check and rerolls, and say so in `Crew choices` and the risk register.
+5. **Slate and report.** The Render Slate carries the `Sequence fit` row (SKILL.md). After approval, tell the director in one line what the changed shot now shows that the replaced one did not, and what it no longer shows.
+6. **Review three-up.** The new take's contact sheet is judged next to the last frame of the take before and the first frame of the take after (post-audio-legal ch. 19); the verdict names both joins and whether the shot repeats another one.
+
 Exit: fixed take approved; its RECEIPT KEY and render/take log row noted in the bible.
 
 ## W6 — Get a new angle / coverage (trigger: a reverse, insert, or B-camera view is needed on an EXISTING take, an approved still set or a filmed clip; planned reverse plates for dialogue/cross-room sets are pre-production → W2 step 3)
