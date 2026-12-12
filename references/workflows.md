@@ -43,7 +43,9 @@ Exit: approved take; anchor + statuses + render/take log rows in the bible.
 4. Assemble; the score is built in post — never in the video model (rule 10).
 Exit: scene cut together from approved takes; continuity ledger (bible section B7) updated (ch. 19).
 
-## W5 — Repair a faulty take (trigger: a take that passed the hard rejects and won its batch by emotion — post-audio-legal ch. 19 verdict order — has a local fault)
+## W5 · Repair a faulty take or change a shot in an existing sequence
+🟡 [PP #64] Also use W5 for a rejected roll eligible for local repair. Only a corrected version that passes review can enter ranking.
+
 Seedance 2.5: never reroll an approved take for a local fault (rule 13); route by the table. Other models: use the last five rows (Genjutsu or Editing Room on Higgsfield · whole-clip prompt edit · no edit route · global fault). Seedance 2.5 fault classes with a documented vendor fix: the second table.
 | Fault | Fix |
 |---|---|
@@ -78,18 +80,20 @@ Constraints (ch. 14b): source ≤20 s recommended, 1–5 refs; edits bill the so
 | A JPG reference is rejected (HTTP 400) | convert CMYK or 4:2:2/4:4:4 JPGs: `ffmpeg -i in.jpg -pix_fmt yuvj420p fixed.jpg`, or use PNG |
 
 **Changed shot in an existing sequence: the sequence-fit check** (SKILL rules 8 and 14, checklist steps 1 and 7; issue #57). Applies every time one shot of a sequence that already has takes is changed: a rule-8 rescue, a repair by new generation, a re-render, a new angle. A changed angle that passed the frame check alone once repeated the scene's first shot (a second walk from behind toward the same landmark) and was found only by the director in the cut [PP 2026-12].
-1. **Read the neighbours before the prompt.** The shot-board rows of the shot before and the shot after, and where the files can be reached, the last frame of the take before and the first frame of the take after (post-audio-legal ch. 19 commands). No prompt for the changed shot before this.
-2. **Fill the sequence-fit table**, one row each for the shot before, the changed shot and the shot after:
-   `| Shot | Size | Camera relative to the character | Movement (from, to) | Start state | End state | Screen direction |`
-   Camera relative to the character is one of: behind, three-quarter behind, profile, three-quarter front, front, high, low.
-3. **Four checks; a changed shot that fails one is not rendered as a crew choice.**
+1. 🟡 **Read the scene before the prompt [PP #64, one production, safeguards derived].** Read the B7 ground plan, every shot-board row and the join frames (previous last, next first) plus the establishing shot's first frame where accessible. Attach one such accepted neighbour join frame to every replacement with the sole job “the light and colour of this scene”. Keep identity on the sheet and set geometry on the plate. If unavailable or the route cannot carry it, flag the missing input and hold generation.
+2. **Show the sequence-fit table before the prompt**, one row for every shot in scene order, including the proposed replacement.
+   `| Shot | Size | Camera relative to character | Camera position on plan | Looks toward | Must be behind character | Movement (from, to) | Start state | End state | Screen direction |`
+   Give the view (behind, three-quarter behind, profile, three-quarter front, front, high, low) separately from camera location. Trace the sightline through the subject to the background, even when cropped. Movement requires two named plan landmarks (repeat the place for a hold). Reject “darkness”, “off-screen” and “the background” as endpoints.
+3. **Run six checks on the plan and repeat on the roll.** A failure blocks the crew choice.
    - **No repeat:** it does not share both camera position and movement with any other shot of the scene. A deliberate repeat (a bookend, a motif) ships only when the canon or the director asks for it.
    - **No redone beat:** it does not show the character arriving somewhere, picking something up or putting something down that an earlier shot has already completed.
    - **Joins in:** on a continuous cut it starts from the end state of the shot before (place, posture, prop state); where the shot board plans another cut there (an ellipsis, a time jump, a match cut), it meets that cut's contract instead (renderability §2 continuous approach; film-craft §4).
    - **Hands over:** on a continuous cut it ends in the start state of the shot after (place, posture, prop state, screen direction); on a planned ellipsis or other transition it meets that cut's contract instead.
+   - **Geography holds.** Compare with the first shot that establishes each relation. Check the approach side and the required background from this camera. Reject any unshown crossing or reversal the route would require. From the arch looking back at a walker approaching from the gate, the gate belongs behind her. The market beyond the arch is behind the camera.
+   - **Light matches.** Specify the neighbour's ambient level, colour balance and brightness of shared background features. On the roll require visual agreement on all three and the ch. 19 measurement.
 4. **When a rescue and the fit collide.** If every angle that would lower a risk fails a check, the choice is no longer craft-fillable: put it to the director as a PROPOSAL with the options (SKILL rule 14). With questions ruled out, keep the angle that fits the sequence, keep the risk, rely on the frame check and rerolls, and say so in `Crew choices` and the risk register.
 5. **Slate and report.** The Render Slate carries the `Sequence fit` row (SKILL.md). After approval, tell the director in one line what the changed shot now shows that the replaced one did not, and what it no longer shows.
-6. **Review three-up.** The new take's contact sheet is judged next to the last frame of the take before and the first frame of the take after (post-audio-legal ch. 19); the verdict names both joins and whether the shot repeats another one.
+6. **Review with the establishing frame and both joins** (post-audio-legal ch. 19). Record all six results and the light readings. Reject any named continuity fault even if the remaining checks pass.
 
 Exit: fixed take approved; its RECEIPT KEY and render/take log row noted in the bible.
 

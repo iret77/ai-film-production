@@ -22,6 +22,7 @@ STYLE tokens (ch. 12h): photoreal · overcast dusk · weathered wooden pier · s
 |---|---|---|---|---|---|
 | @jonas | character (@Image) | locked | sheet v1 | HF media jonas_v1 | face, navy sweater, yellow oilskins, coil of hemp rope over his LEFT shoulder: identity and the coil |
 | @loc_pier | location (@Image) | approved | master plate v2 | HF media pier_v2 | pier geometry, crates on the left edge, the mast at the pier's end |
+| @look | frame | approved | 1B TK01 last | HF media pier_look | the light and colour of this scene |
 
 ## B4 · Shot board (scene 1)
 | Shot | Len | Framing | Action | Status | Approved-take Render ID | Risk → rescue |
@@ -32,6 +33,8 @@ STYLE tokens (ch. 12h): photoreal · overcast dusk · weathered wooden pier · s
 | 1D | 6 s | medium, profile, the mast at frame-right | Jonas, standing at the mast, lifts the coil off his left shoulder and hangs it on the mast's cleat | final | HARBOURLINE_1D__HF-SD25__OMNI__P01 (TK01) | — |
 
 ## B7 · Continuity ledger (scene 1)
+Ground plan: From the shore gate Jonas passes the crates on his left and reaches the mast. Beyond the mast lies the ferry berth. Water flanks the pier.
+
 | Shot | Jonas: place, posture at start → end | Coil | Screen direction |
 |---|---|---|---|
 | 1A | far end of the pier, walking → near the crates, walking | left shoulder | walks into depth, away from camera |
