@@ -77,15 +77,16 @@ CLAUSE_SPLIT = re.compile(r"[,;:]|\b(?:and|or|nor)\b", re.IGNORECASE)
 def ban_clauses(probe):
     """Return (bans music, bans something else) for one sentence."""
     music = other = False
+    banning = False  # "No subtitles or music": the ban carries over a coordinated list
     for clause in CLAUSE_SPLIT.split(probe):
-        if not PROHIBITION.search(clause):
+        if PROHIBITION.search(clause):
+            banning = True
+        if not banning or not clause.strip(" .!?"):
             continue
         if MUSIC.search(clause):
             music = True
         else:
             other = True
-    if MUSIC.search(probe) and not music and PROHIBITION.search(probe) and not other:
-        music = True  # "Music must never play" style: the ban and the noun in one clause pair
     return music, other
 REFERENCE_BLOCKS = {"ACTIVE REFERENCES"}
 
