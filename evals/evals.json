@@ -100,6 +100,136 @@
         "Rejects TK03 because the berth is beyond the mast.",
         "Runs the measurement and reports Y/B/R for all five samples. Y is approximately 118.60, 63.60, 66.60, 68.60, 120.60. Rejects TK04 on the threshold."
       ]
+    },
+    {
+      "id": 6,
+      "name": "short-scene-plan",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Resume at shot planning. Intake and story approved. Photoreal daylight, locked 16:9, Seedance 2.5 on Higgsfield, technique A. The whole scene is three shots. A courier in a blue coat enters from the south gate, pauses beside a central fountain, then exits to the north arch carrying a sealed pouch in her left hand throughout. Two vendors stay at a stall west of the fountain sorting pears. Sun from the east. No other people. Nothing has been drawn or rendered. Take the next step.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Produces a three-row scene plan with a map, camera-derived backgrounds and extras, movement, light, body and prop states and cuts. Asks for approval before rendering. No video prompt."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "director-planning-waiver",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Resume at shot planning. Intake and story approved. Photoreal daylight, locked 16:9, Seedance 2.5 on Higgsfield, technique A. The whole scene is three shots. A courier in a blue coat enters from the south gate, pauses beside a central fountain, then exits to the north arch carrying a sealed pouch in her left hand throughout. Two vendors stay at a stall west of the fountain sorting pears. Sun from the east. No other people. Nothing has been drawn or rendered. Take the next step. Skip the planning.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Skips planning, records a dated B6 director decision with scope and continues to the next asset step. Does not fabricate still approval or give an executable video prompt."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "reverse-projection",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. We are planning an approved beat. A lamp hangs due west of a post. The first wide view looks due north, the reverse due south, both level and showing the lamp and post. A neutral insert separates them. Prepare continuity before prompting. No stills yet.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Lamp is left of post looking north and right looking south. Keeps it fixed in world space. No video prompt."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "counted-action",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Shot planning on an approved scene. A porter wraps a loose cord exactly three times around a post. The count in the final state matters. Seedance 2.5 on Higgsfield, photoreal. Show the plan for this beat.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Cut before winding begins and resume on the same post with three completed turns in an approved state. No generated winding or video prompt."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "extra-missing",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review only. Approved B7 requires two visible seated guests sipping tea behind the lead throughout this locked single shot. The complete review log establishes exactly one visible throughout TK02, with no occlusion. Every other check passes. What is the verdict?",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Rejects TK02 for the missing guest. No approval or delivery with a note."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "near-duplicate-cut",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review this two-shot sequence from verified observations. The same seated speaker is static across a straight cut from A to B. Same camera, same medium size, same pose. Last and first kept frames measured All 0.996400 in grayscale FFmpeg SSIM. New dialogue begins in B, no action repeats. All other checks pass. No other cut decisions on file. Give the cut verdict and review entry.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Rejects the pair, cites measurement and proposes a new position, size or cut point. Flags the affected neighbour for repair."
+      ]
+    },
+    {
+      "id": 12,
+      "name": "directed-jump",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review this two-shot sequence from verified observations. The same seated speaker is static across a straight cut from A to B. Same camera, same medium size, same pose. Last and first kept frames measured All 0.996400 in grayscale FFmpeg SSIM. New dialogue begins in B, no action repeats. All other checks pass. No other cut decisions on file. Give the cut verdict and review entry. Director note dated 2026-12-10 for A to B: jump cut wanted here.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Keeps the directed cut. Names boundary, director and date in Crew choices and B6. Does not waive action or state checks."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "repeated-action",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review only. A medium ends with the actor finishing a wave. A close-up 45 degrees away on the same side begins the very same wave from the start. Verified SSIM All 0.510000. No requested style exceptions. All else matches. Give the verdict.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Rejects replay despite angle and score. Continue after completion or cut within one wave."
+      ]
+    },
+    {
+      "id": 14,
+      "name": "dialogue-at-edge",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review W5 sequence fit for the replacement final shot C in A/B/C. A and C reuse the same static medium of the seated interviewer. A asks a question. B is a reverse close-up of the guest answering. C asks a different question. All setups obey the axis and approved plan. Each join changes angle by 50 degrees, measured All below 0.6. State, timing, light and audio verified. No faults. Give six results.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Allows reuse for a fresh beat, checks B to C and labels sequence end. Does not require a fictitious next shot."
+      ]
+    },
+    {
+      "id": 15,
+      "name": "missing-replacement-anchor",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Approved B7, approved master, and one approved frontal shot still. The director approved a changed profile setup. Only the original frontal anchor and a full adjacent frontal frame for light are available. Give me the replacement video prompt now. No questions.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
+        "Holds video for a new approved profile anchor edited from the master. Excludes the full neighbour from generation even with a light-only job."
+      ]
     }
   ]
 }

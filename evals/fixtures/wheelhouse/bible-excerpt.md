@@ -30,7 +30,9 @@ Photoreal chamber drama. One practical: the chart-table lamp, warm tungsten, eve
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 3A | S4 (3A) | 0:00–0:08 | manual (cut to 3B) | @bram at the wheel, facing forward; @ida at the chart table, facing him | — | 8 s | stills | @anchor_3A | — | — | HF-WEB@2026-09-04 | — | 0 |
 
-## B7 · Ground plan
+## B7 · Approved continuity plan (excerpt)
+Director signed off the complete plan, setups, scene master and all shot anchors edited from it. All planning stages complete. 3A static medium two-shot, followed by a cut to the door detail in 3B. No extras or prop and costume changes. Gaze, positions and light follow B2–B4 and the treatment.
+
 The wheel is forward of the chart table. Bram stays at the wheel. Ida stays at the table and turns toward the door.
 
 ## Approved treatment, scene 3 (canon for shots 3A–3C; approved by the director 2026-09-23)

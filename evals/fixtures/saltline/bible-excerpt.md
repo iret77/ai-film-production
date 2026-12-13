@@ -24,6 +24,7 @@ STYLE tokens (ch. 12h): photoreal · night · sodium-vapour practicals · rain i
 | @tomas | character (@Image) | locked | sheet v1 | HF element tomas_v1 | face + grey wool cap — identity only |
 | @loc_ferrydeck | location (@Image) | approved | master plate v3 (night, rain, lamp on) | HF element ferrydeck_v3 | deck geometry, cleat and lamp positions; light side left; wheelhouse window aft |
 | @anchor_2B | anchor (@Image) | approved | still 2B final | HF element anchor_2B | reference anchor shot 2B |
+| @anchor_face | anchor (@Image) | approved | insert from master | HF element face | upturned face in lamp light |
 
 ## B4 · Shot board (scene 2 rows)
 | Shot | Seq. take | Internal TC | Cut type | Continuity lock | State | Len | Status | Anchor | Current Render ID | Approved-take Render ID | Platform receipt (KEY) | Risk → rescue | Takes used |
@@ -31,7 +32,9 @@ STYLE tokens (ch. 12h): photoreal · night · sodium-vapour practicals · rain i
 | 2A | S2 (2A) | 0:00–0:06 | manual (cut to 2B) | @mara at the foot of the ladder, facing the bow | — | 6 s | final | @anchor_2A | SALTLINE_2A__HF-SD25__T2V__P02 | …__T2V__P02 (TK02) | HF-WEB@2026-09-04 | — | 3 |
 | 2B | S3 (2B) | 0:00–0:08 | manual (ellipsis to 3A) | @mara at the bow cleat, facing aft; @tomas behind the wheelhouse glass | mooring line: slack → tied off | 8 s | stills | @anchor_2B | — | — | HF-WEB@2026-09-04 | 🟡 hands on the cleat → tie-off as one short beat, cut to her face before the knot | 0 |
 
-## B7 · Ground plan
+## B7 · Approved continuity plan (excerpt)
+Director signed off the complete plan, setups, scene master and all shot anchors edited from it. All planning stages complete. 2A wide from the dock, 2B medium from the bow after an ellipsis to the cleat. Approved cut to the close-up hides the knot. @anchor_face is the approved face insert. No extras. State, wardrobe and light follow B2–B4 and the treatment.
+
 Mara descends from the wheelhouse to the foot of the ladder and continues forward to the bow cleat under the lamp. Tomas stays behind the wheelhouse glass aft of the cleat.
 
 ## Approved treatment, scene 2 (canon for shots 2A–2B; approved by the director 2026-09-21)
