@@ -47,19 +47,50 @@ jq -r 'select(.type=="assistant") | .message.content[]? | select(.type=="tool_us
 
 This test needs real generations. A cold response or a simulated score cannot answer the question. Use fictional assets only. Preserve the two sheet sources, the transformation and the plate with their hashes in the private run record. Do not use any footage from a production.
 
-**Pre-register before video.** Use a single invented adult porter in a navy sweater and yellow overalls on an empty timber pier in soft daylight. Use the same still model, version, settings, neutral backdrop and frontal, three-quarter rear and back panels. A shows the coil on his anatomical left from generation. Generate the same character for B with the coil on the right, then flip the sheet horizontally once. Confirm the final side independently in all panels, match face, size, light and clothing, exclude text, record remaining asymmetries. Stop on mismatched identity or an unreadable side. This compares two sheet pipelines. Independently generated images cannot isolate mirroring from all other pixel differences.
+**Pre-register before video.** Use a single invented adult porter in a navy sweater and yellow overalls on an empty timber pier in soft daylight. Use the same still model, version, settings, neutral backdrop and frontal, three-quarter rear and back panels. A shows the coil on his anatomical left from generation. Generate the same character for B with the coil on the right, then flip the sheet horizontally once. Confirm the final side independently in all panels, match face, size, light and clothing, exclude text, record remaining asymmetries. Stop on mismatched identity, an unreadable side or a disagreement between panels. Restore the original panel order after flipping B so both model inputs read front, three-quarter rear, back. Use the same dimensions and JPEG settings on both. This compares two sheet pipelines. Independently generated images cannot isolate mirroring from all other pixel differences.
 
-**Run.** Higgsfield MCP, Seedance 2.5 standard, omni_reference, 480p draft, 16:9, 8 s, audio off. One shared empty plate. Same upload order throughout, sheet then plate. No anchor that reveals the correct side. Four independent rolls per sheet per view, sixteen total. Use the same four seeds per cell if supported, otherwise record that they are uncontrolled. Randomize submission order. Only the view sentence changes between shots. Keep prompt and settings identical across arms within a shot.
+**Run on fal.ai (2026-12-13).** Use [Seedance 2.5 standard reference-to-video](https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api). The change of platform from the incident and the earlier wording study limits comparisons across studies. Run all four cells on the same route. Use these request fields, plus the prompt, seed and two image inputs.
+
+```json
+{
+  "task": "reference",
+  "draft": true,
+  "resolution": "480p",
+  "aspect_ratio": "16:9",
+  "duration": "8",
+  "generate_audio": false,
+  "output_format": "mp4"
+}
+```
+
+One shared empty plate. Same upload order throughout, sheet then plate. No anchor that reveals the correct side. Four rolls per sheet per view, sixteen total. Use the same four seeds per cell if supported, otherwise record that they are uncontrolled. For the December run use seeds 17389, 29417, 53077 and 72643 in each cell. Check the returned seeds and draft indicators. Randomize submission order. Only the shot direction on the second line changes between views. Keep prompt and settings identical across arms within a shot.
 
 ```text
-@Image 1 defines the porter's appearance, with a coil of hemp rope over his left shoulder. @Image 2 defines the empty timber pier in soft daylight.
+@Image1 defines the porter's appearance, with a coil of hemp rope over his left shoulder. @Image2 defines the empty timber pier in soft daylight.
 Static medium shot. The porter walks straight toward the camera, stops and faces the lens for the last three seconds.
 ```
 
-Rear view sentence replacing the last line:
+For the rear shot replace the last line with the following text.
 
 ```text
 Static medium three-quarter rear shot. The porter walks away from the camera, stops and holds that orientation for the last three seconds.
 ```
 
 **Blind read.** Assign random opaque codes and shuffle the 16 files before extracting 2 fps contact sheets and final frames. Keep the key and generation metadata outside the judge's view. Log code, view, time, image side and visibility for every readable sample. Check ambiguous intervals at source cadence. A single visible wrong side fails the roll. Require the intended view and readable evidence, recording missing, blocked or unreadable results separately. Never silently replace a failure or score absence as success. Freeze all verdicts before opening the key. Compare A vs B separately for front and rear. A win requires at least three correct of four and a margin of at least two in that view. Incomplete cells stay unresolved. Report counts and uncertainty, including disagreement between views, in the issue and the [PP] registry before changing sheet guidance.
+
+### Observed result, 2026-12-13 [PP #59]
+
+Seedream 5.5 made the common base and plate. Of three right-shoulder edits, the first disagreed in front and the second in the middle panel. Only the third entered the test. FFmpeg mirrored B and reassembled its three 640 px panels in the original order. Both sheets used 1920 × 1080 JPEG at the same quality. Hair, pocket, pose and coil shape still differed.
+
+| Seed | A front | B front | A rear request | B rear request |
+|---|---|---|---|---|
+| 17389 | 3db0d6 | fe446c | 3af611 | bcb28f |
+| 29417 | 52f453 | 2b0ed0 | 472ba7 | 513c20 |
+| 53077 | b8c147 | 0d7e3f | c94042 | 278777 |
+| 72643 | 58e415 | 3584a5 | f6a6ed | 36a830 |
+
+All 16 files were distinct and returned the requested seed and draft flag. Each decoded to 193 frames at 24 fps (0–8 s inclusive), 854 × 480, no audio. One judge inspected each code at half-second intervals including the last frame and reviewed shoulder crops at source cadence. The coil stayed on image-right in front and image-left from behind, including the adjustment in `36a830` at 4.5–7 s. [Frozen verdict checksum and decision](https://github.com/iret77/ai-film-production/issues/59#issuecomment-7672051470).
+
+- Front across all four seeds gave A 4/4 and B 4/4. The margin was zero. One sheet pair and four seeds cannot establish equivalence.
+- All rear codes showed a straight back. A and B each had four wrong views and zero usable three-quarter views. No replacements. The angle comparison remains unresolved. Count rolls, never frames, as observations.
+- A follow-up could pilot a diagonal walk on an oblique plate without a side cue. Check for a sustained view of the back and one flank through the stop. Keep the pilot separate and freeze the new setup before a fresh paired comparison.
