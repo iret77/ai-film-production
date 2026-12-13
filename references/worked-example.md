@@ -13,9 +13,18 @@ Shot table (SKILL.md Workflow step 5 schema; these Shot IDs ARE the bible shot b
 |---|---|---|---|---|---|---|
 | 1A | 4 s | medium-wide, static, low, from the rear-left corner | wet cat squeezes through the hatch, shakes, looks up at the dark lamp | @cat @loc_lamproom @anchor_1A | 🟡 wide opening (stylized 3D) | open on the medium, arrive at the wide by transition |
 | 1B | 6 s | close-up insert on the lever, then back to 1A's setup | cat rears up, pushes the lever with its whole body; lamp ignites; cat settles | @cat @prop_lever @anchor_1B | 🟡 paw manipulation | whole-body push; cut to lever insert + reaction MCU |
-| 1C | 4 s | medium, static, same position | cat blinks in the warm light, breathes out | @cat | — | — |
-| 1D | 6 s | wide, low, counter-angle | the beam starts to rotate; the sweep crosses the cat's face | @cat @loc_lamproom_rev | — | — |
+| 1C | 4 s | medium-wide, static, same position | cat blinks in the warm light, breathes out | @cat @anchor_1C | n/a | n/a |
+| 1D | 6 s | wide, low, counter-angle | the beam starts to rotate; the sweep crosses the cat's face | @cat @loc_lamproom_rev @anchor_1D | n/a | n/a |
 Sequence takes (SKILL rule 2): S1 = 1A + 1B (10-s `t2v` take, three internal shots: 1A → 1B insert → return to 1A's setup) · S2 = 1C + 1D (10-s `video_extension` of S1's production take, counter-angle as internal shot 2 after the HARD CUT). A multi-shot take carries the Render ID of its FIRST internal shot; every internal shot's board row points to it.
+
+**Approved B7, scene 1 (fictional example, W10 stage 3).** Rear-left camera looking into the room. Hatch left, lever right, lamp above it. Cold window light, night rain. One wet cat with a left-ear notch, no wardrobe or extras throughout. K2 is on the hatch-to-lever axis. K3 looks back from beside the lamp. The director approved this plan before the asset orders.
+
+| Shot | Projected view and route | In → out | Next boundary |
+|---|---|---|---|
+| 1A | K1 medium-wide, windows behind cat, hatch left → below lever right | cat alert, lamp dark, lever down | hard cut to detail before push |
+| 1B | K2 lever centred, hatch cropped, cat rises under lever. Return to K1 for settling | whole body pushes once, lever down → up, dark → warm, cat seated and relieved | size change on return, then continuous extension from approved S1 |
+| 1C | K1 holds beneath lamp, lever right, hatch left | seated, blink, lever up, warm glow persists | cut to K3 wide as rotation begins |
+| 1D | K3 low, hatch right behind cat, lever left, lamp overhead | seated, ears lift, gaze follows first sweep | sequence end |
 
 ## 1b. Route receipt (SKILL rule 17, checklist step 2)
 `HF-WEB@2026-09-04 · Higgsfield → web UI → project LIGHTCAT → Video → Seedance 2.5 · t2v (UI label unverified — read the live task dropdown) / video_extension ("Extend") → unversioned UI @ 2026-08-31 → https://higgsfield.ai/generate/video · from reference HF-WEB@2026-09-04` — no live read this session, so the state is `from reference`; whoever has the form open confirms model/mode/workspace before Generate (the Generate-time gate). Stills: `HF-WEB@2026-09-04 · Higgsfield → web UI → project LIGHTCAT → Image → Nano Banana Pro (live label to confirm) → unversioned UI @ 2026-08-31 → <source URL from the HF-WEB ledger row> · from reference HF-WEB@2026-09-04` (surface label to be written exactly as shown on the live form, production-pipeline ch. 5 label-mismatch note). Both rows go into bible section B1b.
@@ -40,7 +49,7 @@ Character reference sheet on a plain neutral grey background, landscape 16:9, th
 - `@loc_lamproom` anchor plate (Nano Banana Pro — the anchor-render model, pixar-look §8): generated WITH the cat in frame (figure-anchor hard rule); lamp room, brass lever on the right wall, rain-streaked glass, dark lamp above; 24mm wide-angle, camera in the rear-left corner (`…__PLATE__P01`). Empty plate derived from it via edit (GPT Image 2.5 — `gpt-image-2.5-sunburst`, the edit-precision route: remove the figure + preserve list, style-control §2 selector, third bullet).
 - `@loc_lamproom_rev` reverse plate: decided NOW because 1D is a counter-angle (production-pipeline ch. 16 rung 3 — GPT Image 2.5 with the master plate + a layout map attached, never free-text "same room from behind"); reverse-tested against the master (anchors, openings, light side, palette) (`…__ANGLE__P01`).
 - `@prop_lever`: brass lever, state pair down/up as two separate stills (`…__PLATE__P01`, edit for the "up" state).
-- Anchor stills 1A and 1B (`LIGHTCAT_1A__HF-NBP__STILL__P01`, `LIGHTCAT_1B__HF-NBP__STILL__P01`) → after approval registered as Elements `@anchor_1A`, `@anchor_1B` (rule 5).
+- Use the approved figure-bearing room plate as scene master. Edit it for every setup and verify B7. Anchor stills 1A and 1B (`LIGHTCAT_1A__HF-NBP__STILL__P01`, `LIGHTCAT_1B__HF-NBP__STILL__P01`) → after approval registered as Elements `@anchor_1A`, `@anchor_1B` (rule 5). Register approved @anchor_1C and @anchor_1D from the lit state in the same way.
 
 ## 3. Sequence take S1 (shots 1A+1B) — technique B, block structure (video-prompting ch. 12/12b/14; style-control §5/§7) — shown for comparison
 This example project chose technique A (§1); the same take in the block structure shows what B costs and buys: every axis is steered explicitly — camera, optics, light, continuity — which a project picks when it deliberately wants that control (SKILL rule 4). Canon, route and Render ID are identical to §3b.
@@ -119,34 +128,36 @@ The draft batch sits (§5: TK03 approved at 720p), so the production take is a N
 Result (§5): Take IDs TK05–TK08, TK07 approved → `Approved-take Render ID` = `LIGHTCAT_1A__HF-SD25__T2V__P01` (TK07); S2 (§4) extends TK07 at 1080p. W3 step 6's exception (draft → scoped `video_edit` / upscale when the 1080p generation loses scale or structure) was not needed here.
 
 ## 4. Sequence take S2 (shots 1C+1D) — extension round in the Caption Spine (video-prompting ch. 14b, 12h; mode routing first)
-On Seedance 2.5 a continuation is `video_extension` of the approved production take (§3c, TK07), never a harvested start frame (ch. 14b, W4 step 2); the counter-angle is internal shot 2 after a HARD CUT (production-pipeline ch. 16 rung 1), NOT the opening frame — the first frame of an extension is the source's last clean frame. The reverse plate keeps its own tag; tags are never re-used for a different asset. The boundary state is WRITTEN from the harvested last clean frame of the raw S1 export (ch. 14b boundary-frame contract; boundary-frame source ch. 14) — in the Caption Spine it IS the title sentence of the extension prompt.
+On Seedance 2.5 a continuation is `video_extension` of the approved production take (§3c, TK07), never a harvested start frame (ch. 14b, W4 step 2); the counter-angle is internal shot 2 after a HARD CUT (production-pipeline ch. 16 rung 1), NOT the opening frame. The first frame of an extension is the source's last clean frame. The approved anchor derived with the reverse plate keeps its own tag; tags are never re-used for a different asset. The boundary state is WRITTEN from the harvested last clean frame of the raw S1 export (ch. 14b boundary-frame contract; boundary-frame source ch. 14). In the Caption Spine it IS the title sentence of the extension prompt.
 
 | Row | Content |
 |---|---|
 | Render ID | `LIGHTCAT_1C__HF-SD25__EXT__P01` (multi-shot take S2 = 1C+1D) |
 | Intent | Cat holds at the lit lamp, then a low counter-angle as the beam starts to turn — 2 internal shots |
-| Crew choices | Left to the model: composition inside the two shot sizes, the cut into the counter-angle, the beam's rendering and the light sweep. Decided by the crew: shot 1 holds the S1 end position (medium); shot 2 a low wide from the lamp side; the beam rotation as the light event |
+| Crew choices | Left to the model: composition inside the two shot sizes, the cut into the counter-angle, the beam's rendering and the light sweep. Decided by the crew: shot 1 holds the S1 end position (medium-wide), shot 2 a low wide from the lamp side; the beam rotation as the light event |
 | Run in | Higgsfield → web UI → project LIGHTCAT → Video → Seedance 2.5 → video_extension ("Extend", forward) — from reference HF-WEB@2026-09-04, not live-checked this session; confirm the Extend control on the live form before Generate |
 | Settings | inherits 16:9 · 1080p · +10 s · audio on |
-| Lint | words 189 · negations 1/1 · numerals outside TC 0/0 · absolute measures 0/0 · double mentions none · contradictions none · beats complete |
-| Inputs | 1. `@Video 1` = approved production take of S1 `LIGHTCAT_1A__HF-SD25__T2V__P01__TK07` (source; 🟡 token form unverified — match the upload label before running) · 2. `@cat` = identity only · 3. `@loc_lamproom_rev` = exact background of shot 2 only |
+| Lint | words 195 · negations 1/1 · numerals outside TC 0/0 · absolute measures 0/0 · double mentions none · contradictions none · beats complete |
+| Inputs | 1. `@Video 1` = approved production take of S1 `LIGHTCAT_1A__HF-SD25__T2V__P01__TK07` (source; 🟡 token form unverified, match the upload label before running) · 2. `@cat` = identity only · 3. `@anchor_1C` = lit hold, first shot · 4. `@anchor_1D` = approved reverse composition, second shot |
 | Handoff | Boundary = S1 ENDING STATE at the last clean frame (9.8 s of TK07's raw export): cat seated facing the lit lamp, lever up, room warm amber, rain on glass |
 
 ```
 Extend @Video 1 forward for 10 seconds, directly continued from its last frame: the seated cat beneath the lit lamp, the lever up, the room warm amber, rain on the glass.
 STYLE: matte rendered materials, soft global illumination, warm lamp light, wet reflective floorboards, shallow depth of field, hushed mood, slow deliberate motion, room-tone sound.
 @cat is the same small grey tabby cat with wet clumped fur, a white chest patch and green eyes. Keep the cat visually consistent throughout.
-@loc_lamproom_rev is the exact background of the second shot, the room seen from the lamp side.
-0–4 s, medium: the cat blinks slowly in the warm light and breathes out; its tail settles; the low hum and the rain continue.
+@anchor_1C holds the lit composition of the first shot. @anchor_1D sets the wide reverse from the lamp side in the second shot.
+0–4 s, medium-wide: the cat blinks slowly in the warm light and breathes out; its tail settles; the low hum and the rain continue.
 4–10 s, wide from the lamp side, low: the beam begins a slow rotation overhead and its sweep passes across the cat's face; the cat's ears lift and it follows the beam with its eyes; a slow mechanical turning joins the hum.
 End with the cat watching the turning beam and a slow fade to black.
 No dialogue, no subtitles, no text, no music. Maintain the same look throughout.
 ```
-The lever is fixed once, in the boundary sentence; `@prop_lever` is not attached because nothing about the lever changes in this round (12b tag rule: no tag for an object with no job). The counter-angle is carried by `@loc_lamproom_rev` and the shot-size words — no second camera line.
+The lever is fixed once, in the boundary sentence; `@prop_lever` is not attached because nothing about the lever changes in this round (12b tag rule: no tag for an object with no job). The second shot uses `@anchor_1D`, derived from the master with `@loc_lamproom_rev`. Its size and angle follow the plan.
 On a model without an extension mode (Seedance 2.0 and others): harvest S1's last clean frame as the literal start frame (the chain case, SKILL rule 1), keep Shot 1 on that angle, place the counter-angle as internal Shot 2 after the HARD CUT — in the project's technique, unchanged.
 
 ## 5. QA and log (production-pipeline ch. 10 · post-audio-legal ch. 17–19 · SKILL rules 13, 15)
 Draft batch of 4 (`…__T2V__P01__TK01–TK04`, 720p), watched fully — by the director when the agent cannot view the result — in six passes (identity → continuity → timing → camera → audio → style/Verify line), verdict order post-audio-legal ch. 19 (hard rejects → rank by emotion → repair local faults). Failure example: TK02 renders the lever already up at 4.0 s → a hard continuity fault in a rejected take; TK02 is one bad roll of four (rule 15) — the prompt is not touched; only if three or four of the four rolls failed on the lever state would `…__T2V__P02` follow, in the rule-15 order — first REMOVE (is the lever stated twice, or anything written on an axis the model owns?), then CHANGE the half-sentence 'the lever stays down' inside beat one, add only third; the word count does not rise. TK03 approved at draft tier → the draft batch sits; the production take follows (§3c: same prompt, 1080p, TK05–TK08), TK07 approved → its Render ID with its Take ID becomes the shot board's `Approved-take Render ID` (`…__T2V__P01` (TK07)); from now on every local fault on TK07 is a `video_edit` (new Take ID), never a reroll. Grading, trim (±0.5 s, assembled cut only), score and loudness (−14 LUFS) in post.
+
+Before showing the sequence, check the three visible cuts (into the insert, out of it and into the reverse) against the B7 rows in order. Record frame IDs, actual light and SSIM readings per cut under ch. 19. Inspect the S1/S2 seam for continuous motion instead. The example has no rendered frames from which to claim measurements.
 
 Bible rows written at close (section B4b render/take log):
 | Render ID | KEY | Changed vs previous | Take IDs | Verdict / approved take |

@@ -49,7 +49,7 @@ Every craft choice answers the same question: **what should the audience feel, a
 | Cut on look (eyeline) | Question → answer: face looks, next shot shows what they see (Kuleshov: the pairing CREATES the emotion) |
 | J-cut (audio leads) | Pulls forward, smooth scene entry — sound of the next scene starts under the current one |
 | L-cut (audio trails) | Reaction room — we watch listeners while the speaker continues |
-| Jump cut | Time compression, nervous energy, comedy of repetition |
+| Jump cut | Time compression, nervous energy, comedy of repetition. 🟢 [PP #66] Only by explicit direction for the individual cut (W5) |
 | Smash cut | Violent contrast (loud→silent, calm→chaos); comedy and shock |
 | Cutaway/insert | Detail emphasis, tension objects, hiding continuity errors |
 | Cross-cutting | Parallel action = suspense engine; alternate locations, tighten intervals toward collision |
