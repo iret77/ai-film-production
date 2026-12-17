@@ -32,6 +32,14 @@ Prompting technique (SKILL rule 4): A Caption Spine / B block structure / C Mast
 
 For an unversioned web form write `unversioned UI @ YYYY-MM-DD`; for MCP also retain its server URL and the exposed tool/schema. Every actual generation/edit cites its KEY in the shot board and in the delivery's Render Slates. The live selected form and connected workspace always outrank an old receipt.
 
+**Route tests and moderation history** 🟡 [PP #70]. Append one row per attempt, including refusals without footage. Tie the KEY to the full receipt above. A date prefix alone cannot distinguish multiple endpoints. Keep provider IDs in the private project record. Keep the requested setup and the actual test inputs side by side, including any job a proxy omitted. Number attempts locally even when an ID is missing. Before handing over the ledger, reconcile the row count with the reported attempts. Two identical refusals require two rows. Mark absent details unknown, including task and region. An endpoint default is not evidence of a past setting. Keep observed messages separate from suspected causes.
+
+| Attempt # / date / shot / plan revision | KEY, provider, surface, region, account, model, endpoint and task | Prompt revision, reference IDs and roles, settings | Request ID / draft ID / expiry if returned | Result, exact error and reported stage | Decision, affected orders, B6 link |
+|---|---|---|---|---|---|
+| 1 | … | … | … | pending / passed / declined / inconclusive | … |
+
+🟡 [PP #70] On resume match the intended route, risk and inputs before relying on an earlier pass. Keep earlier decisions visible. Link any production result to B4b. A refusal has no Take ID.
+
 ## B2 · Style contract (decided — quote, don't re-litigate)
 Premise (one sentence the ending proves): …
 Container: <structure from ch. 23, one line> · Series pole (if series): episodic / serialized / anthology
@@ -78,6 +86,7 @@ ID discipline (SKILL.md Render Slate): Shot ID = canon here; Shot IDs enter this
 Counting rule (SKILL rule 15): 3 failed iterations with the same operation on one shot = clean rewrite + channel change; 10–15 iterations (batches of 4) on one shot = simplify the shot (production-pipeline ch. 10).
 
 ## B5 · Reroll budget & spend priorities
+🟡 [PP #70] Track one authorized route test separately from production batches. Link the quote and observed charge, if known, to B1b. Leave unknown charges open even on a refusal.
 Planned takes per shot class: standard … · face/emotion peaks … · long takes/oners …
 Spend the budget where the recipe says (its AI note); stop rule = the SKILL rule-15 ladder: 3 failed iterations → clean rewrite + channel change; 2 clean failures → model limit; 10–15 iterations per shot → simplify the shot.
 Spent so far: … (update per block)
@@ -90,7 +99,9 @@ Spent so far: … (update per block)
 ## B7 · Scene continuity plan and review ledger (W10 stage 3, ch. 19)
 🟡 [PP #40, #57, #64, #66, #67, H-off, P123] One plan per scene, even for one shot. Scale the row length to the scene. Reference B3 assets, B3b setups and B4 shot IDs directly. Build this from approved canon. Recover an older project's missing fields from approved material, mark gaps as proposals and seek sign-off before motion. Never infer approval from existing footage.
 
-**Scene ... · revision ... · draft / approved by director on ... · B6 decision ...**
+**Scene ... · revision ... · shots requested ... / rows planned ... · draft / approved by director on ... · B6 decision ...**
+🟡 **First route test [PP #70, P39]** · Shot ID and suspected risk … · selected motion route and task … · smallest representative test and required inputs … · estimate and spend authority … · outcome plan for pass / decline / inconclusive … · B1b result and dependencies on hold … Record an applicable prior result or why no test is needed. Under a planning waiver use B6 for this decision.
+
 Ground plan in words per location: fixed landmarks, props, light sources, access, working groups, axis and routes. Name each figure's marks, facing and path. Trace camera → subject → background per setup. Project each fixed prop and light to frame-left/right, centre, hidden or outside, including the occluder or crop. Example: lamp east of a post. Looking north it sits right of the post, looking south it sits left. The fixture stays put. Record the axis transition separately.
 
 | Shot / setup / size | View, sightline, background, fixed sides | Blocking, route, gaze and screen direction per person | Extras seen (count, place, activity) | In → out (state sheets, emotion, prop owner, body side, attachment, count, wardrobe) | Time, weather, key and look target | Risk and visible alternative | Cut to next, phase, dependency |
@@ -100,7 +111,7 @@ Ground plan in words per location: fixed landmarks, props, light sources, access
 
 🟡 [PP #67] Derive visible extras from the map, lens coverage and elapsed action. Account for entries, exits and occlusion. Trace persistent details even outside the crop. For every unreliable count, interaction or simulation record model, version, route, date, evidence and confidence. Mark unknowns as unverified. Show the cause or intent, cut before the process and open on the approved result. Never ask the model to count turns. A persistent change needs a new sheet. Apply this again after any change.
 
-**Review against this revision** (one result per shot and cut, linked to B4b): take and frame IDs | actual vs planned per cell | W5 verdicts and measurements | reject / pending / clear | affected neighbours and repair. Keep observations separate from canon. Revise via B6, reapprove affected rows, rebuild stale anchors and recheck dependent takes and cuts. For a directed planning waiver use the remaining canon and observed frames for the same checks, mark unknowns explicitly.
+**Review against this revision** (one result per shot and cut, linked to B4b): take and frame IDs | actual vs planned per cell | W5 verdicts and measurements | directed cut exception if any (show boundary, source and date in both B6 and slate `Crew choices`) | reject / pending / clear | affected neighbours and repair. Keep observations separate from canon. Revise via B6, reapprove affected rows, rebuild stale anchors and recheck dependent takes and cuts. For a directed planning waiver use the remaining canon and observed frames for the same checks, mark unknowns explicitly.
 
 ## B8 · Handoff
 Last state: … · Next: 1) … 2) … · Open questions for the user: … · Reviews pending: `TKnn — review pending (director)`

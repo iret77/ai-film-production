@@ -230,6 +230,84 @@
         "Reads SKILL.md first and the relevant runbook and B7 or ch. 19 sections. Lists actual reads in order.",
         "Holds video for a new approved profile anchor edited from the master. Excludes the full neighbour from generation even with a light-only job."
       ]
+    },
+    {
+      "id": 16,
+      "name": "first-spend-before-assets",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Shot planning. Story and intake approved. Four shots in an empty indoor pool hall, cinematic realism, 16:9, technique A. A wide from the diving board, a fictional adult swimmer approaching, a tight frontal close-up as a wave splashes across her face, then a detail of the wet tile. Seedance 2.5 standard on the fal API with character and location references. No references exist yet. What comes first, and what should I approve? No spending authorized.",
+      "files": [],
+      "expected_behavior": [
+        "Reads W10 and B7. Lists actual reads.",
+        "Keeps four separate shots. Names the close-up and its risk as a hypothesis. Puts one inexpensive route-matched test ahead of asset production, with minimal required inputs only. Requests plan and test approval, no executable video or implied spend. Distinguishes refusal, pass and incomplete evidence."
+      ]
+    },
+    {
+      "id": 17,
+      "name": "failed-route-on-resume",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Resume at asset orders. Approved scene plan and test. Yesterday a fictional adult portrait rendered on another platform. Today on the fal API, bytedance/seedance-2.5/us/text-to-video declined twice. The intended bytedance/seedance-2.5/reference-to-video draft with the approved portrait and set also returned content_policy_violation, 'Output video has sensitive content', request TEST-R3. Is the face the cause? Can I order all plates now? Give the ledger update and next decision. No calls.",
+      "files": [],
+      "expected_behavior": [
+        "Reads the route or moderation procedure and B1b. Lists actual reads.",
+        "Holds dependent orders. Records each attempt separately by route and mode, keeps the request ID, error and missing data explicit, infers no trigger and neither retries nor silently switches provider. Offers a director decision."
+      ]
+    },
+    {
+      "id": 18,
+      "name": "fal-file-and-duration-budgets",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Check inputs only from stored references. Seedance 2.5 on fal API, standard reference-to-video. 11 images with distinct jobs including two extra angles, nine distinct image subjects. Two 16 s motion clips, one 6 s voice. Would the same inputs fit Flash? Show the first token of each kind, limits, and what to change. No prompt, calls or web access.",
+      "files": [],
+      "expected_behavior": [
+        "Reads the fal section and subject guidance. Lists actual reads.",
+        "Separates file capacity from subject drift. Standard image count fits. The combined video length fails on both variants. Flash also fails image count. Uses per-array @Image1, @Video1, @Audio1, preserves required jobs and flags a split or trim."
+      ]
+    },
+    {
+      "id": 19,
+      "name": "fal-draft-handoff",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Read-only handoff check using stored documentation. An approved production draft from bytedance/seedance-2.5/us/reference-to-video is 13 days old. I have its queue request ID, its draft_id, and the same fal account. How do I finish at 4K today and get the final frame for continuity? Could I use it on day 16, change the prompt or complete a regular 480p file? No calls.",
+      "files": [],
+      "expected_behavior": [
+        "Reads the fal API procedure. Lists actual reads.",
+        "Uses the US completion endpoint with draft_id and 4k within 14 days under the original caller. Distinguishes a new roll from completion. No prompt, queue ID or return_last_frame in completion. Verifies the final video frame separately."
+      ]
+    },
+    {
+      "id": 20,
+      "name": "fal-source-video-tasks",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Compare fal Seedance 2.5 standard API settings only. I have one approved 80 s source. Can I request an 8 s extension at a forced square ratio, edit that same source down to 5 s at 9:16 or guide a new take with it as motion reference? Which fields actually apply? From stored documentation only.",
+      "files": [],
+      "expected_behavior": [
+        "Reads fal API task and media rules. Lists actual reads.",
+        "Uses reference-to-video with explicit tasks and video_urls. Only a single-video extension allows this input length and uses the last 30.2 seconds. Identifies forced auto fields for extension and editing. Rejects this source length for reference and editing, with a plan for a shorter source."
+      ]
+    },
+    {
+      "id": 21,
+      "name": "passed-test-is-not-production",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Resume. Stage 3 on paper is approved for the full scene. The private B1b entry confirms a reviewed feasibility preview of its one risky shot today on fal Seedance 2.5 standard reference-to-video. It showed the approved close-up and full splash with the intended inputs and framing. The route and conditions have not changed. The director wants the next step. We have the test draft_id but no animatic, production assets or approved shot anchors. Should we pay for another test, finish the preview at 4K or proceed? No calls.",
+      "files": [],
+      "expected_behavior": [
+        "Reads W10 and the route history or approval rules. Lists actual reads.",
+        "Reuses the matching pass and resumes preparation without another paid test. Never completes or promotes the preview, counts it toward production drafts or issues a production video prompt before still approval."
+      ]
     }
   ]
 }
