@@ -19,7 +19,7 @@ What it decides and what it only shows
   and whether every beat carries its event, end state and an action per character.
 
 Exit code 0 when every machine-counted measure holds, 1 when one fails, so the
-repair loop of SKILL rule 15 (remove → change → add, never longer) can gate on it.
+repair loop of SKILL rule 15 (remove → change → add) can gate on it.
 Python 3.8+, standard library only. Still prompts use the ch. 24i checks instead.
 """
 

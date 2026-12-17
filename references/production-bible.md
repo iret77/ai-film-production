@@ -78,6 +78,12 @@ Status ladder: planned → stills (approved still exists) → take (approved tak
 ID discipline (SKILL.md Render Slate): Shot ID = canon here; Shot IDs enter this board verbatim from the delivered shot table (22e Bootstrap) — Shot/Len/Risk → rescue mirror the treatment shot table; Framing/Action/Assets stay in the approved treatment (canon per SKILL Precedence 2) and are not repeated here (SKILL.md Workflow step 5). Seq. take = the generation unit (SKILL rule 2: 1–3 internal shots per take); label `S<n>` = sequence take, never `TK` (that is a Take ID of a generated result). Render IDs (`…__P01`) identify prompt-package revisions; Take IDs (`TK01`…) exist only for generated results — "Takes used" counts Take IDs, never prompt revisions. `Current Render ID` = the latest prompt package; `Approved-take Render ID` = the revision that produced the approved take (with its TK) — never overwrite this once status ≥ take. Risk → rescue holds one entry per kept red/yellow element of the shot, copied from the delivery risk register at session close (`<risk> → <rescue>`), plus heard warnings as `ACCEPTED by user <date>`; there is no separate register section in the bible.
 
 ## B4b · Render / take log (one row per prompt package; move a shot's rows to ARCHIVE when it is final)
+🟡 **Before a revision [PP direction].** Link one short note below the table to the affected Render ID. Reuse it through a rewrite, changed input, final render or handoff. Keep the last working version accessible.
+`Shot · Keep: source Render ID / Take ID + moment + what worked + exact working words if any · Fault: observed vs intended · Hypothesis: possible cause · Change: smallest intervention and risk · Check: what must improve and survive`
+Example: `1A · Keep P01 TK03 2 s: both porters react, "Both porters run for cover." · Fault: empty arch on reverse · Hypothesis: crop · Change: widen framing only, may lose expressions · Check: both visible and reacting, faces still readable`
+
+Use the best evidenced moment for each strength, even in a rejected roll. Label it comparison only. Keep the approved take ID separate. If nothing has worked yet, use B7 targets and say unproven. After review, append the candidate ID, matching moments, gain, loss and verdict. Carry only the current comparison into the next session. B9 holds history.
+
 | Render ID | KEY | Changed vs previous | Take IDs | Verdict / approved take |
 |---|---|---|---|---|
 | LIGHTHOUSE_1A__HF-SD25__T2V__P01 | HF-CS4@2026-09-04 | first package | TK01–TK02 | TK02 lever pre-lit; TK01 face drift |
@@ -88,7 +94,7 @@ Counting rule (SKILL rule 15): 3 failed iterations with the same operation on on
 ## B5 · Reroll budget & spend priorities
 🟡 [PP #70] Track one authorized route test separately from production batches. Link the quote and observed charge, if known, to B1b. Leave unknown charges open even on a refusal.
 Planned takes per shot class: standard … · face/emotion peaks … · long takes/oners …
-Spend the budget where the recipe says (its AI note); stop rule = the SKILL rule-15 ladder: 3 failed iterations → clean rewrite + channel change; 2 clean failures → model limit; 10–15 iterations per shot → simplify the shot.
+Spend the budget where the recipe says (its AI note); stop rule = the SKILL rule-15 ladder: 3 failed iterations → clean rewrite + channel change; 2 clean failures on at least 2 channels per rule 15 → model limit; 10–15 iterations per shot → simplify the shot.
 Spent so far: … (update per block)
 
 ## B6 · Decision log (append-only, one line each)
@@ -104,22 +110,30 @@ Spent so far: … (update per block)
 
 Ground plan in words per location: fixed landmarks, props, light sources, access, working groups, axis and routes. Name each figure's marks, facing and path. Trace camera → subject → background per setup. Project each fixed prop and light to frame-left/right, centre, hidden or outside, including the occluder or crop. Example: lamp east of a post. Looking north it sits right of the post, looking south it sits left. The fixture stays put. Record the axis transition separately.
 
-| Shot / setup / size | View, sightline, background, fixed sides | Blocking, route, gaze and screen direction per person | Extras seen (count, place, activity) | In → out (state sheets, emotion, prop owner, body side, attachment, count, wardrobe) | Time, weather, key and look target | Risk and visible alternative | Cut to next, phase, dependency |
-|---|---|---|---|---|---|---|---|
-| 1A / K1 wide | gate looking north, arch behind courier, lamp right of post | courier gate → post, faces north, into depth | two porters sorting sacks by arch | intent, loose cord on left shoulder → lifted toward post, coat dry throughout | dusk, clear, lamp east, @court | exact wrapping → cut before first turn | manual ellipsis to 1B, no source take needed |
-| 1B / K2 detail | same axis, post fills frame, lamp outside right | courier holds at post, gaze down | zero, arch cropped | intent, cord secured to same post throughout, coat unchanged | same dusk and lamp | show finished turns on approved state sheet | sequence end |
+🟡 **Action evidence [PP direction].** In a few words per required beat, identify what the audience must see or hear between entry and exit, including any consequential background response. What would look right in a still but fail in motion? A recoil and recovery can end where they began. For deliberate restraint, record what holds through which cue. For an ellipsis, name the visible intent and result on either side. Use existing canon under a waiver, record the check on B4b and leave unapproved story open. Keep these checks out of the prompt. A deliberate hold allows natural movement. Continuing a task through a disturbance can include a flinch unless the brief requires stillness.
+
+🟡 **One-beat draft [PP direction].** When asked for a compact planning note, return only this one row in ordinary language. Stop there. Save full planning, risks and approval for the scene. Treat examples as alternatives, never extra conditions. An attempt can miss entirely. A final state alone says nothing about earlier contact. Keep incidental reactions free.
+
+| Required | Leave free | Check in the take |
+|---|---|---|
+| A traveller tries to stop a taxi. It passes. | Gesture, driver reaction and final pose. Use the end sketch only for the exit. | As the taxi approaches, the traveller tries to signal it. A wave or a shout can work. Simply watching it go fails. |
+
+| Shot / setup / size | View, sightline, background, fixed sides | Blocking, route, gaze and screen direction per person | Extras seen (count, place, activity) | In → out (state sheets, emotion, prop owner, body side, attachment, count, wardrobe) | Time, weather, key and look target | Action evidence | Risk and visible alternative | Cut to next, phase, dependency |
+|---|---|---|---|---|---|---|---|---|
+| 1A / K1 wide | gate looking north, arch behind courier, lamp right of post | courier gate → post, faces north, into depth | two porters sorting sacks by arch | intent, loose cord on left shoulder → lifted toward post, coat dry throughout | dusk, clear, lamp east, @court | cord leaves shoulder and rises toward post, porters move sacks into groups | exact wrapping → cut before first turn | manual ellipsis to 1B, no source take needed |
+| 1B / K2 detail | same axis, post fills frame, lamp outside right | courier holds at post, gaze down | zero, arch cropped | intent, cord secured to same post throughout, coat unchanged | same dusk and lamp | cord stays secured as courier holds position | show finished turns on approved state sheet | sequence end |
 
 🟡 [PP #67] Derive visible extras from the map, lens coverage and elapsed action. Account for entries, exits and occlusion. Trace persistent details even outside the crop. For every unreliable count, interaction or simulation record model, version, route, date, evidence and confidence. Mark unknowns as unverified. Show the cause or intent, cut before the process and open on the approved result. Never ask the model to count turns. A persistent change needs a new sheet. Apply this again after any change.
 
 **Review against this revision** (one result per shot and cut, linked to B4b): take and frame IDs | actual vs planned per cell | W5 verdicts and measurements | directed cut exception if any (show boundary, source and date in both B6 and slate `Crew choices`) | reject / pending / clear | affected neighbours and repair. Keep observations separate from canon. Revise via B6, reapprove affected rows, rebuild stale anchors and recheck dependent takes and cuts. For a directed planning waiver use the remaining canon and observed frames for the same checks, mark unknowns explicitly.
 
 ## B8 · Handoff
-Last state: … · Next: 1) … 2) … · Open questions for the user: … · Reviews pending: `TKnn — review pending (director)`
+Last state: … · Next: 1) … 2) … · Open questions for the user: … · Keep and next comparison (B4b link): … · Remaining spend (B5): … · Reviews pending: `TKnn · review pending (director)`
 
 ## B9 · Iteration log (pointer)
 Lives OUTSIDE the active bible surface (22a rule 5): file `<PROJECT>-iteration-log.md` next to the bible, or the ARCHIVE section if the project is small. One line per run, append-only:
 `<Render ID> · <TK or 'no result'> · what changed (one line) · verdict (reject/tell/coverage/approved)`
-The full prompt text of every P-revision that produced an approved take or coverage is kept verbatim in that file (production-pipeline ch. 10); B4b is its per-shot summary.
+Keep the full prompt text of every P-revision that produced an approved take or coverage verbatim in that file (production-pipeline ch. 10). 🟡 [PP direction] Keep the same record for any B4b comparison source, even a rejected take. Append the current comparison note on revision, including source IDs, hypothesis, gain or loss and any pending checks. B4b is the per-shot summary.
 
 ## ARCHIVE
 <superseded decisions, finished-and-delivered shots>

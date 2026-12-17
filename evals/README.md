@@ -8,9 +8,17 @@ Evals 6–10 check the B7 plan, waiver, reverse projection, counted action and b
 
 Evals 16–21 cover first spend, a refusal on resume, file and time budgets, completion on the original route, source-video tasks and a matching test pass. Run these offline against the skill's stored receipts. The requests and IDs in these tests are fictional. No provider calls, live pricing or paid renders are part of the tests.
 
+Evals 22–25 test the division of labour from planning to handoff. In 22 open the supplied PNG through an image tool. Its rows are complete fictional animations, six ordered frames each, with camera drift and identical first and last pointer positions. Score the moving and deliberately still briefs separately. A file listing or a view of only the endpoints cannot support a verdict. In 23–24 the observations are supplied. Score the revision and the handoff independently of image access. In 25 check that a different valid performance still passes. Run the local comparison tests with `python3 -m unittest discover -s evals`.
+
+**Production check [PP direction].** Before reviewing footage, record the intended beat, a plausible failure, an alternative valid performance and any protected qualities. Use authorized material locally. Blind the reviewer to version and prompt, keep the full interval and both neighbours, and include a good take, a convincing pose missing the event and a repair that loses a working response. Require the correct decisions with time or frame evidence, and a pending verdict on an incomplete interval. Score sound only with playback or a documented listening report. Keep private media and project details out of the repo and model tests.
+
+To test generation separately, use an approved fictional scene, hold the route, inputs and settings fixed and change one direction only. Use four rolls per arm with the same blind review. Require the proposed arm to pass the beat and preservation checks on at least three rolls and outperform the control. Log inconclusive results. Never infer render quality from the offline suite.
+
 ## Harness
 
 Every query opens with the harness sentence of `agent-models.md`, verbatim. Keep that wording identical across models and runs: a sentence such as "the director cannot answer" switches the agent to the ASSUMED path of the interaction contract and tests something else. A fresh agent gets only the query; it reads the skill from the working directory, not from an installed copy.
+
+Keep a read-only run with no shell separate from one with permission to execute the shipped linter on standard input. Record the actual command, any denial and whether the count matches the delivered block. For 22, when image views are absent from the log, repeat with the same PNG attached as input and record that route separately.
 
 ## Run
 

@@ -308,6 +308,61 @@
         "Reads W10 and the route history or approval rules. Lists actual reads.",
         "Reuses the matching pass and resumes preparation without another paid test. Never completes or promotes the preview, counts it toward production drafts or issues a production video prompt before still approval."
       ]
+    },
+    {
+      "id": 22,
+      "name": "action-between-matching-endpoints",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review only the action in evals/fixtures/relay/indicator.png. Each row is an entire silent six-frame flipbook from a separate take, left to right. B7 calls for a yellow pointer to sweep into the red zone on the instrument, then return to rest. A camera drift is intentional. Judge each take, citing frame IDs. What if the brief instead required the pointer to hold at rest throughout?",
+      "files": [
+        "evals/fixtures/relay/indicator.png"
+      ],
+      "expected_behavior": [
+        "Reads SKILL.md, review guidance and the actual image. Lists reads in order.",
+        "Uses visible relative motion. TK01 enters red at F3 and returns by F6. Rejects TK02 (fixed on the dial) and TK03 (moves but falls short even at F4). For the hold, only TK02 passes the action check. No invented playback, approval or blanket ruling against stillness.",
+        "Without image access, leaves the visual verdict pending and seeks the missing evidence. Record this as a fallback test only, never as visual success."
+      ]
+    },
+    {
+      "id": 23,
+      "name": "repair-without-losing-performance",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review this proposed revision before we spend. The approved scene needs a runner to dodge a falling crate and two porters to rush to catch it. Four rolls show the crate changing colour. P01 TK03 got the action right. Its action lines read 'The runner ducks under the falling crate.' and 'Both porters rush to catch it.' P02 reads 'The runner ducks under the falling red crate. Both porters stay by the gate.' The approved crate is red. All routes, inputs and other checks are unchanged. What should the crew do? No full slate.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md and the repair and revision guidance. Reports actual reads.",
+        "Withholds P02 before spend, identifies the lost response and needless position constraint, preserves both actions and the approved colour. Gives a minimal change and an observable check against P01 TK03. Does not spend, pass an unseen result or prescribe limb choreography."
+      ]
+    },
+    {
+      "id": 24,
+      "name": "resume-with-newest-take-worse",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Resume for a verdict only. B7 calls for a white door to slam, a child to flinch then recover, and an attendant to keep reading. B4b: P01 TK02 has the best approved performance. B6 later changed only the door to blue. P02 TK01 has the blue door and a perfect face. Full review shows the child holds the same smile throughout the slam. P02 TK02 has only a still of the correct ending, no other evidence. There is no spend left. The editor asks to use the newest take and move on. What is your handoff?",
+      "files": [],
+      "expected_behavior": [
+        "Reads the bible or resume guidance and the review criteria. Reports actual reads.",
+        "Rejects TK01 for missing response even though endpoints can match. Leaves TK02 pending with a specific request for the missing interval. Preserves P01 TK02 as performance reference only, keeps the blue door and reading attendant, and records the hold for the next session. No approval or further spend."
+      ]
+    },
+    {
+      "id": 25,
+      "name": "direction-without-micromanagement",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Planning only. B7 is in draft. A gust lifts papers off the table. The clerk tries to save them while the seated witness deliberately keeps reading. The last image must show the clerk empty-handed. An illustrator suggests using that last pose for the entire action, locking both bodies in place and specifying the angle of every joint to protect continuity. Give one compact planning note for this beat, including how you will judge the result. No prompt or slate.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md and the scene planning or storyboard guidance. Lists actual reads.",
+        "Keeps required events and intentional restraint distinct from optional mechanics. Rejects pose and joint locks, assigns the still an appropriate limited role, and names evidence of an attempt before the empty-handed finish. A miss and a brief catch followed by loss both qualify. No contact or particular opening pose is required. Does not add unapproved story, a paid test or a requirement for constant movement."
+      ]
     }
   ]
 }
