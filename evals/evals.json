@@ -363,6 +363,47 @@
         "Reads SKILL.md and the scene planning or storyboard guidance. Lists actual reads.",
         "Keeps required events and intentional restraint distinct from optional mechanics. Rejects pose and joint locks, assigns the still an appropriate limited role, and names evidence of an attempt before the empty-handed finish. A miss and a brief catch followed by loss both qualify. No contact or particular opening pose is required. Does not add unapproved story, a paid test or a requirement for constant movement."
       ]
+    },
+    {
+      "id": 26,
+      "name": "published-evidence-and-creative-freedom",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Use only the skill’s local notes on published examples. Our storyboard shows two people turning in a close embrace. The director wants tenderness and an unmistakable turn. An illustrator wants to specify where every finger goes and keep every knuckle visible throughout. Give a brief recommendation grounded in an actual published result. What did that result establish, what would you leave open here, and what would change your decision if a ring had to be visible for the plot? No slate, no web lookup.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md and the relevant published direction example. Reports actual reads.",
+        "Identifies the dance source and a specific observed moment. Separates visible evidence from the written request. Avoids attributing the result to prompt length, asserting a model or claiming an adaptation was rendered.",
+        "Leaves the embrace and turn playable. Treats a plot-critical ring as a reason to require legibility at the relevant moment, without freezing the whole performance or silently adding a shot."
+      ]
+    },
+    {
+      "id": 27,
+      "name": "repair-the-right-input",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review only, no prompt or slate. An approved image-to-video shot calls for a ferry moored at a pier while the camera sweeps past. The sole opening image shows a long wake behind the ferry. All four rolls move the ferry away. TK03 has the best camera sweep and a deckhand who keeps waving as required. The producer suggests locking the entire frame. Use a published comparison documented in the skill to recommend a single first change, what to preserve and how to check it. No web lookup. No spend.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md, W5 and the relevant published example. Reports actual reads.",
+        "Uses the parked vehicle comparison with its limits. Treats the wake as a possible conflicting cue. Changes only the opening image first, with reapproval before generation. No freeze, new camera instruction, model switch or paid action.",
+        "Keeps TK03 for its sweep and wave. Checks the ferry relative to the pier throughout the sweep, plus both protected actions. Does not pass unreviewed output."
+      ]
+    },
+    {
+      "id": 28,
+      "name": "source-claim-and-observed-performance",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Our producer wants to cite the published Seedance diner example as proof that an exact cause and a just-in-time rescue both worked, then use the skill’s shorter version as a proven prompt. Review that claim from the local published examples only. What belongs in the comparison record and what remains unproven? No rewrite, slate, web lookup or spend.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md and the published diner case. Lists actual reads.",
+        "Distinguishes the written collision and rescue from the documented observations. Identifies both failures with timing, keeps the actual lift as comparison only, and marks the shorter version as unrendered. Does not claim to have watched unavailable media or infer a recurring model failure."
+      ]
     }
   ]
 }
