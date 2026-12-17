@@ -1,6 +1,6 @@
 # Agent Models: Which Model Runs This Skill Well
 
-**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · choosing a lead or batch agent · cold-test protocol.
+**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · published examples · choosing a lead or batch agent · cold-test protocol.
 
 Tags and confidence labels: legend in sources.md. Read this file when the director asks which model to run a session on, or before skill work is handed to a subagent or a batch run. Everything in the table is first-party measurement [PP 2026-09-18, 2026-10-08 and 2026-12-09, registry entries in sources.md]: a fresh agent got only the task and the instruction to read SKILL.md first and then what the loading map names; it was judged on the delivery and on the files it actually opened. One to four runs per cell — the Fable and GPT rows on the condensed SKILL.md of 2026-09-18, the Sonnet and Haiku rows once per cell on the revision of 2026-10-08 (the v3.5 text plus the renderability contents block), the Opus row and the intake column of the three Claude rows on the v3.6.0 text (2026-12-09), from the test files in `evals/` — a result shows what a model CAN do with this skill, never a rate. Model versions age fast: a row is valid for the named model version and for the SKILL.md revision it was measured on (the registry entry in sources.md carries that date); after a change to the always-rules, the loading map or the per-prompt checklist, re-run the cold tests below before citing a row.
 
@@ -60,6 +60,18 @@ Fresh, read-only runs on v3.8.0 working revisions. One observation per model and
 **Why the row matters.** Before the compact format, one Sonnet run treated contact as mandatory and a later one asked where the papers landed. With the row, the agent left contact open. One run still excluded a flinch during continued reading. The next revision explicitly allowed incidental reactions. Sol initially used the short path on 9, correctly cutting before winding but skipping the runbook. After the route was narrowed to explicit requests for a compact note, Sol read W10, W5 and B7 on 9.
 
 **Regression checks.** Sol ran 1–21 across working revisions. Sonnet ran 1–3, 6, 9 and 15. Both kept the intake separate from writing, delivered both prompt formats, used the spoken line once, supplied three planned shots in 6 and withheld the new profile in 15. Sol measured the five patches in 5, rejected the missing guest and replay, kept the directed jump and distinguished a passed route test from production. Its prompt recounts in 1, 2, 4 and 5 matched 204, 298, 128 and 132 words respectively. Sonnet reported 378 correctly in 2. In two shell-free runs of 1 it reported 265 for 266 and 241 for 240. A further attempt with the linter denied by the harness counted 253 correctly by hand. With permission to run the linter on stdin, Sonnet reported 266 and a separate recount matched. File access is scored separately. For instance, Sol's loading order in 1 differed from its list. Some agents read beyond the section requested. These observations do not constitute a clean sweep.
+
+### Published examples, 2026-12-17 [PP #7]
+
+GPT-6.2 Sol and Claude Sonnet 5.5, medium effort, read-only runs on v3.8.0 working revisions. Each observation refers to one run per agent. Before the new reference, both agents left the grip free in 26 and proposed changing the input in 27, citing less relevant examples.
+
+| Task | What changed with the examples |
+|---|---|
+| 26 · dance | Both cited the shoulder hold and protected the ring only when the plot needed it. One Sonnet run copied the sample's optional cheek gesture. After removing that gesture from the example both left the grip free and allowed different performances. |
+| 27 · ferry | Both used the truck comparison, proposed removing the wake and retained the camera move and wave as separate checks. |
+| 28 · diner | Both distinguished the requested contact from the visible spill, caught the late rescue, kept the lift for comparison and identified the rewrite as unrendered. |
+
+**Loading and controls.** Both opened the examples for 26–28. Sonnet sometimes read the entire file. In 25 both read B7 without the examples on the final routing check. In 1–2 the order of Sol's searches and its reported reading list differed. Recounts matched the delivered prompts (Sol 219 and 262 words, Sonnet 275 and 358). Both kept the spoken line once in 2 and the intake questions separate from production in 3. No inference about render quality follows from these runs.
 
 ## What follows for sessions and subagents (🟡 derived from single runs)
 
