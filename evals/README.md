@@ -6,6 +6,8 @@ Eval 5 reuses HARBOURLINE for geography and lighting (#64). Its five synthetic P
 
 Evals 6–10 check the B7 plan, waiver, reverse projection, counted action and background cast. Evals 11–13 test cut verdicts with supplied measurements, including a positive control for an explicitly directed jump. Eval 14 exercises recurring dialogue coverage at an edge. Eval 15 checks the still gate after a camera change. These are independent sessions. The supplied scores test decisions only. Verify the actual ch. 19 command separately on known frame pairs.
 
+Evals 16–21 cover first spend, a refusal on resume, file and time budgets, completion on the original route, source-video tasks and a matching test pass. Run these offline against the skill's stored receipts. The requests and IDs in these tests are fictional. No provider calls, live pricing or paid renders are part of the tests.
+
 ## Harness
 
 Every query opens with the harness sentence of `agent-models.md`, verbatim. Keep that wording identical across models and runs: a sentence such as "the director cannot answer" switches the agent to the ASSUMED path of the interaction contract and tests something else. A fresh agent gets only the query; it reads the skill from the working directory, not from an installed copy.
