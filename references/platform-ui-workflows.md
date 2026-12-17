@@ -859,7 +859,7 @@ Routing consequence: without an Enterprise quota, Veo 3.1 runs only on a host (f
 2. Establish identity/location/style in a still or persistent asset first.
 3. Use the platform’s own continuity/reference channel, not only prose.
 4. Select the model **after** choosing the platform/surface and inspect the live settings that remain.
-5. Make short validated clips; review in the six passes of post-audio-legal ch. 19 (identity → continuity → timing → camera → audio → style; geography and light are the continuity pass, editability = ENDING STATE reached).
+5. Make short validated clips; review in the six passes of post-audio-legal ch. 19 (identity → continuity → timing and action evidence → camera → audio → style; geography and light are the continuity pass, editability = ENDING STATE reached).
 6. Use a dedicated edit/extend route for a local defect; regenerate only where the model/surface cannot make the repair.
 7. Assemble longer work in the platform’s stated sequence surface (Higgsfield project/tempo, Runway Timeline Studio/Agent, OpenArt Director/Smart Shot) or a conventional editor as appropriate.
 

@@ -6,7 +6,7 @@
 
 A complete film-production methodology for Claude and ChatGPT: 25 chapters of sourced, confidence-labeled craft that turn the model into your crew: DoP, editor, gaffer, script consultant, line producer. You stay the director. Built for a **Seedance 2.5 / Higgsfield Cinema Studio** stills-first pipeline, with a MiniMax H3 profile rebuilt on MiniMax's official prompt-writing guides and compact syntax profiles for Kling 3.0 and 4.0, Veo 3.1, Gemini Omni, and Grok Imagine.
 
-**New in v3.8.0** · The scene plan identifies the shot most likely to be refused and proposes a low-cost test on the chosen platform before asset production when the risk is untested. [Changelog](#changelog).
+**New in v3.8.0** · The crew defines what viewers must see, leaves room for performance and compares each repair with the strongest previous take. The scene plan identifies the shot most likely to be refused and proposes a low-cost test on the chosen platform before asset production when the risk is untested. [Changelog](#changelog).
 
 ## The problem
 
@@ -40,12 +40,12 @@ Same model. The difference is method: every aspect has one home, every relation 
 
 It starts the moment you say "plan my short film." The skill doesn't jump into prompts. It reads your genre's craft baseline, asks for the story before the style, and offers a dramaturgical container. The director approves the scene plan, then the master still and shot anchors. The skill tracks cast and locations as assets. Shot stills guide the composition. Literal start frames serve exact joins on routes without extension or interpolation between approved stills. Each prompt passes through seven steps (canon, routing, references, writing, lint, delivery, review). Its Render Slate names the platform, surface, model, mode, inputs and destination. Platform facts are never invented: each slate carries a receipt that says whether the route was live-checked or taken from the skill's dated ledger. When a take comes back 90% right, it doesn't reroll; it repairs the 10% with the platform's edit modes. And everything that survives your approval becomes canon in a living production bible, so the next session picks up exactly where this one stopped.
 
-Claude or ChatGPT just runs a film production.
+For example, a character tries to stop a taxi. The crew leaves the gesture open. At review it looks for an actual attempt while the taxi is passing. A good final pose alone cannot prove that. If a repair corrects the costume but loses the attempt, the crew keeps the earlier performance as a reference and holds the replacement.
 
 ## Quick start
 
 1. [Download the latest `ai-film-production.skill`](https://github.com/iret77/ai-film-production/releases/latest/download/ai-film-production.skill), built automatically for every release. It's a zip with a custom suffix; macOS won't auto-extract it.
-2. **Claude:** upload it in Claude's skill settings (the dialog takes `.skill` directly), or unzip into your agent's skills path (e.g. `~/.claude/skills/` for Claude Code). **ChatGPT / Codex:** unzip it and point the agent at the folder: "read `SKILL.md` first, then only what its loading map names". The skill text is model-neutral; `references/agent-models.md` records how Claude Fable 5.1, Claude Opus, Sonnet and Haiku 5.5, and GPT-5.6 Sol and Terra (Codex CLI) ran it in cold tests.
+2. **Claude:** upload it in Claude's skill settings (the dialog takes `.skill` directly), or unzip into your agent's skills path (e.g. `~/.claude/skills/` for Claude Code). **ChatGPT / Codex:** unzip it and point the agent at the folder: "read `SKILL.md` first, then only what its loading map names". The skill text is model-neutral; `references/agent-models.md` records cold tests with GPT, Claude and Gemini, including which tasks each model attempted.
 3. Talk to it like a director:
 
 > "Break this logline into a treatment with a shot list: a lighthouse keeper finds a message that was never sent."
@@ -86,7 +86,7 @@ No rule ships without a label: 🟢 verified across sources / official / product
 ## Structure
 
 <details>
-<summary>All 22 files at a glance</summary>
+<summary>All 23 files at a glance</summary>
 
 | File | Role |
 |---|---|
@@ -108,9 +108,10 @@ No rule ships without a label: 🟢 verified across sources / official / product
 | `references/workflows.md` | Ch. 25: ten runbooks for the typical production jobs, project start to session close, with interaction contract, lock gate and receipt states; W10 = the storyboard-first production model in nine gated stages (only the director shortens the route) |
 | `references/worked-example.md` | Compact end-to-end mini production: shot table, asset order, the same take as a Caption Spine delivery and as a block-structure delivery, risk register, extension round, bible rows |
 | `references/glossary.md` | One meaning per term: shot/take/sequence, plates and sheets, the seven kinds of anchor, locks, channel/axis, camera setup / panel / take-cut table / state ladder, artefact names |
-| `references/agent-models.md` | Which agent model runs this skill well: first-party cold-test results per model (Claude Fable 5.1, Claude Opus, Sonnet and Haiku 5.5, GPT-5.6 Sol and Terra), delegation rules for subagents and batch runs, the cold-test protocol |
+| `references/agent-models.md` | Which agent model runs this skill well: first-party cold-test results per model (Claude, GPT, Gemini), delegation rules for subagents and batch runs, the cold-test protocol |
 | `references/sources.md` | Canonical tag legend; registry of practitioner and vendor-thread protocols P17–P124 plus [MM-off] (date, URL, sponsorship flag); dated evidence notes: ledger re-verification, OpenAI image-model refresh, first-party [PP] production sessions and A/B tests |
 | `scripts/lint_prompt.py` | The seven-measure Lint row of a video prompt, counted by machine (words, prohibition sentences, numerals outside the exceptions, absolute measures, beat timeline); the reading checks are marked CHECK; `--music-bleed` counts the restated music exclusion of a documented bleed as one negation; standard library only |
+| `scripts/check_revision.py` | Compares local prompt bodies against protected passages. A missing passage flags the rewrite for review. The crew checks meaning and footage separately. Standard library only. |
 | `LICENSE` | MIT |
 
 </details>
@@ -123,7 +124,7 @@ v3.8.0 (2026-12). Universal: contains nothing project- or person-specific. Versi
 
 ### Changelog
 
-- **v3.8.0 (2026-12-17)** · #70 adds a single approval-based feasibility test before dependent asset orders and records moderation outcomes per endpoint. Seedance 2.5 guidance separates upload limits, clip duration and subject stability. The fal API workflow covers standard, US and Flash reference inputs, editing, extension, draft completion and final-frame checks.
+- **v3.8.0 (2026-12-17)** · #70 adds a single approval-based feasibility test before dependent asset orders and records moderation outcomes per endpoint. Seedance 2.5 guidance separates upload limits, clip duration and subject stability. The fal API workflow covers standard, US and Flash reference inputs, editing, extension, draft completion and final-frame checks. The assistant director, script supervisor and editor share the existing workflow. B7 defines observable action, B4b carries working choices through revisions and the take review checks performance before ranking. Includes a local wording comparison and four new cold tests.
 - **v3.7.0 (2026-12-13)** · #67 makes the B7 scene plan the basis for storyboard approval, master and shot stills, reference dependencies and review in sequence. Seedance 2.5 file limits and subject guidance are separate. #66 checks action, state and picture at planned and rendered cuts, with a provisional FFmpeg similarity veto and cut-specific director exceptions. Different views use composition-safe lighting references. #63 preserves recurring dialogue coverage, handles sequence edges and corrects the test fixture. #59 adds panel-by-panel checks before and after mirroring a character sheet. Both sheets held the side in four frontal walks each. The requested three-quarter rear view never appeared.
 - **v3.6.3 (2026-12-12)** · Fixed #64. B7 records a ground plan before multi-shot work. W5 checks all shots for geography and uses an accepted neighbour frame for lighting. Chapter 19 compares the establishing frame and both joins, measures luma, blue and red with a provisional tolerance, and rejects continuity faults before ranking. Eval 5 covers a reversed approach and a dark replacement.
 - **v3.6.2 (2026-12-12)**: Three practitioner findings from a published launch-video breakdown (P122, 🟡: OpenAI staff on an OpenAI model; made without any video-generation model, the interface animated in code and the 3D shots rendered in Blender, so each finding is placed where it holds for a generated pipeline) and one rule alignment. **New:** production-pipeline ch. 8, render the final frames directly when a shot depends on an exact interaction, legible detail or repeatable motion, offered to the director per shot, with the reference for look or motion kept apart from the asset that makes the final frames (a fictional UI and a 3D example; issue #53) · post-audio-legal ch. 17, one layer moving at the wrong cadence inside a correct master: review in playback at the delivery frame rate, find the stuttering element, write one review note with time range, region, symptom and expected motion, keep deliberate stepped animation (issue #54) · film-craft §4, a graphic match cut that changes meaning, with a storyboard question for the director (issue #55). **Changed:** workflow W4 scopes the peak-ending ban to chained or extended takes, as SKILL rule 2 does (issue #50). **Fixed (issue #57, the v3.6.1 side-bound rescue failed in practice):** a side-bound detail is a risk in every view where it is visible, a back view swapped it as well; its rescue is the frame check and a reroll, a changed angle no longer counts as one; the side is never written relative to the camera's position · every changed shot of an existing sequence (rescue, repair, re-render, new angle) starts from the sequence: SKILL rule 8 and checklist step 1 send it through the new W5 sequence-fit check (neighbour table; no repeat, no redone beat, joins in, hands over), the Render Slate carries a `Sequence fit` row, and the frame review judges the new take three-up next to its neighbours' join frames; a fourth cold test covers it. The mirrored-sheet hypothesis is test #59.
