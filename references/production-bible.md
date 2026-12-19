@@ -51,6 +51,11 @@ Verify line (QA gate for every still/take; recipe's line, or DEFAULT line derive
 Genre baseline: <genre> — deviations: …
 
 ## B3 · Asset registry (= the reference pool)
+
+🟡 [PP still review] Keep one ch. 19 review note per still output, including rejected drafts, beside the registry. On resume match the actual file revision and current brief. A reused tag or filename alone cannot carry a verdict. Every correction starts in draft with a fresh full review due. Preserve earlier versions and their decisions. Only the director approves a cleared version.
+
+`Asset / shot + file revision · views inspected · whole scene and physical evidence · canon and continuity · fix and other changes · reject / pending / clear · director decision if given`
+
 | @name | Type (reference class) | Status | Source of truth | Platform IDs / path | Job line (exclusion only after a logged non-transfer, SKILL rule 5) |
 |---|---|---|---|---|---|
 | @hero | character (@Image) | locked | sheet v3 (link/element) | HF element …, Soul ID … / file … | face+outfit — identity only |
@@ -128,7 +133,7 @@ Ground plan in words per location: fixed landmarks, props, light sources, access
 **Review against this revision** (one result per shot and cut, linked to B4b): take and frame IDs | actual vs planned per cell | W5 verdicts and measurements | directed cut exception if any (show boundary, source and date in both B6 and slate `Crew choices`) | reject / pending / clear | affected neighbours and repair. Keep observations separate from canon. Revise via B6, reapprove affected rows, rebuild stale anchors and recheck dependent takes and cuts. For a directed planning waiver use the remaining canon and observed frames for the same checks, mark unknowns explicitly.
 
 ## B8 · Handoff
-Last state: … · Next: 1) … 2) … · Open questions for the user: … · Keep and next comparison (B4b link): … · Remaining spend (B5): … · Reviews pending: `TKnn · review pending (director)`
+Last state: … · Next: 1) … 2) … · Open questions for the user: … · Keep and next comparison (B4b link): … · Remaining spend (B5): … · Reviews pending: `TKnn · review pending (director)` · 🟡 [PP still review] `still ID + revision · missing view or check · B3 note · dependent work on hold`
 
 ## B9 · Iteration log (pointer)
 Lives OUTSIDE the active bible surface (22a rule 5): file `<PROJECT>-iteration-log.md` next to the bible, or the ARCHIVE section if the project is small. One line per run, append-only:

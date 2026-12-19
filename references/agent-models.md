@@ -1,6 +1,6 @@
 # Agent Models: Which Model Runs This Skill Well
 
-**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · published examples · choosing a lead or batch agent · cold-test protocol.
+**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · published examples · still review · choosing a lead or batch agent · cold-test protocol.
 
 Tags and confidence labels: legend in sources.md. Read this file when the director asks which model to run a session on, or before skill work is handed to a subagent or a batch run. Everything in the table is first-party measurement [PP 2026-09-18, 2026-10-08 and 2026-12-09, registry entries in sources.md]: a fresh agent got only the task and the instruction to read SKILL.md first and then what the loading map names; it was judged on the delivery and on the files it actually opened. One to four runs per cell — the Fable and GPT rows on the condensed SKILL.md of 2026-09-18, the Sonnet and Haiku rows once per cell on the revision of 2026-10-08 (the v3.5 text plus the renderability contents block), the Opus row and the intake column of the three Claude rows on the v3.6.0 text (2026-12-09), from the test files in `evals/` — a result shows what a model CAN do with this skill, never a rate. Model versions age fast: a row is valid for the named model version and for the SKILL.md revision it was measured on (the registry entry in sources.md carries that date); after a change to the always-rules, the loading map or the per-prompt checklist, re-run the cold tests below before citing a row.
 
@@ -72,6 +72,17 @@ GPT-6.2 Sol and Claude Sonnet 5.5, medium effort, read-only runs on v3.8.0 worki
 | 28 · diner | Both distinguished the requested contact from the visible spill, caught the late rescue, kept the lift for comparison and identified the rewrite as unrendered. |
 
 **Loading and controls.** Both opened the examples for 26–28. Sonnet sometimes read the entire file. In 25 both read B7 without the examples on the final routing check. In 1–2 the order of Sol's searches and its reported reading list differed. Recounts matched the delivered prompts (Sol 219 and 262 words, Sonnet 275 and 358). Both kept the spoken line once in 2 and the intake questions separate from production in 3. No inference about render quality follows from these runs.
+
+### Still review, 2026-12-19 [PP still review]
+
+One fresh session per model and case on the final review text. These drawings test the sign-off decision. They do not measure error detection in photoreal images or automatic inspection of large files.
+
+| Route | Local fix and three revisions (29–30) | Missing revision on resume (31) |
+|---|---|---|
+| GPT-6.3 Astra, Codex CLI, medium effort | With PNGs attached, found the unsupported case despite the corrected light, then identified the extra arm below the carrying arm after the handle repair. Offered only the third image for approval. | Kept the replacement pending and held motion. Used the supplied B3 and B7 extract. |
+| Claude Sonnet 5.5, Claude Code, medium effort | Opened the individual files, found both faults and offered only the third version. An earlier run asked for a decision on incidental garment trim. After clarifying rule 14 in the checklist it still mentioned the trim but left it free. | Kept the old approval separate, recorded the missing full view and required a fresh review. |
+
+**Controls on working revisions.** Both agents kept intake open in 3, held motion for the missing profile anchor in 15 and distinguished the red-zone excursion from the deliberate hold in 22. In the prompt tests they used existing approvals in the supplied briefs. Independent counts matched the delivered Lint rows for 1 and 2 (Astra 236 and 277 words, Sonnet 306 and 319). Loading was imperfect. Sonnet read adjacent chapters on intake and missed the platform preamble in the prompt tests and listed a lint lookup out of order in 2. Astra read beyond the lint paragraph into the other technique in 2.
 
 ## What follows for sessions and subagents (🟡 derived from single runs)
 

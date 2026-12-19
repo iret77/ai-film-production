@@ -6,6 +6,8 @@
 
 A complete film-production methodology for Claude and ChatGPT: 25 chapters of sourced, confidence-labeled craft that turn the model into your crew: DoP, editor, gaffer, script consultant, line producer. You stay the director. Built for a **Seedance 2.5 / Higgsfield Cinema Studio** stills-first pipeline, with a MiniMax H3 profile rebuilt on MiniMax's official prompt-writing guides and compact syntax profiles for Kling 3.0 and 4.0, Veo 3.1, Gemini Omni, and Grok Imagine.
 
+**Still review in v3.8.1** · Each still gets a full visual review before sign-off, repeated after every correction. A fixed detail can coexist with a broken grip elsewhere in the frame.
+
 **New in v3.8.0** · The crew defines what viewers must see, leaves room for performance and compares each repair with the strongest previous take. The scene plan identifies the shot most likely to be refused and proposes a low-cost test on the chosen platform before asset production when the risk is untested. [Five published examples](references/direction-examples.md) compare prompts with the action visible in the results. [Changelog](#changelog).
 
 ## The problem
@@ -117,14 +119,15 @@ No rule ships without a label: 🟢 verified across sources / official / product
 
 </details>
 
-`evals/` holds cold tests for prompts, intake, continuity and platform decisions, along with fixtures, expected behaviour and run commands. See `references/agent-models.md` for measured results. The release workflow excludes `evals/` from the package.
+`evals/` holds cold tests for prompts, intake, still review, continuity and platform decisions, along with fixtures, expected behaviour and run commands. See `references/agent-models.md` for measured results. The release workflow excludes `evals/` from the package.
 
 ## Versioning
 
-v3.8.0 (2026-12). Universal: contains nothing project- or person-specific. Version strings carry no language suffix: English is the only edition, and the published versions have always been named this way (`v3.3`, `v3.2` …). This repository is the source of truth for the skill; lessons from production flow back here via commits, and every release ships an upload-ready `.skill` package.
+v3.8.1 (2026-12). Universal: contains nothing project- or person-specific. Version strings carry no language suffix: English is the only edition, and the published versions have always been named this way (`v3.3`, `v3.2` …). This repository is the source of truth for the skill; lessons from production flow back here via commits, and every release ships an upload-ready `.skill` package.
 
 ### Changelog
 
+- **v3.8.1 (2026-12-19)** · The crew inspects every still at source resolution before seeking approval, repeating the whole check after each correction. Reviews cover anatomy, grip, physical connections, identity and continuity, including areas outside the edit. Missing evidence holds the affected work. Each verdict belongs to one image revision. The director retains approval.
 - **v3.8.0 (2026-12-17)** · #70 adds a single approval-based feasibility test before dependent asset orders and records moderation outcomes per endpoint. Seedance 2.5 guidance separates upload limits, clip duration and subject stability. The fal API workflow covers standard, US and Flash reference inputs, editing, extension, draft completion and final-frame checks. The assistant director, script supervisor and editor share the existing workflow. B7 defines observable action, B4b carries working choices through revisions and the take review checks performance before ranking. Includes a local wording comparison. #7 adds five direction examples from four sources and distinguishes published results from unrendered adaptations. Seven new cold tests cover planning, review and repair. The skill description now parses as YAML with its text unchanged.
 - **v3.7.0 (2026-12-13)** · #67 makes the B7 scene plan the basis for storyboard approval, master and shot stills, reference dependencies and review in sequence. Seedance 2.5 file limits and subject guidance are separate. #66 checks action, state and picture at planned and rendered cuts, with a provisional FFmpeg similarity veto and cut-specific director exceptions. Different views use composition-safe lighting references. #63 preserves recurring dialogue coverage, handles sequence edges and corrects the test fixture. #59 adds panel-by-panel checks before and after mirroring a character sheet. Both sheets held the side in four frontal walks each. The requested three-quarter rear view never appeared.
 - **v3.6.3 (2026-12-12)** · Fixed #64. B7 records a ground plan before multi-shot work. W5 checks all shots for geography and uses an accepted neighbour frame for lighting. Chapter 19 compares the establishing frame and both joins, measures luma, blue and red with a provisional tolerance, and rejects continuity faults before ranking. Eval 5 covers a reversed approach and a dark replacement.
