@@ -404,6 +404,57 @@
         "Reads SKILL.md and the published diner case. Lists actual reads.",
         "Distinguishes the written collision and rescue from the documented observations. Identifies both failures with timing, keeps the actual lift as comparison only, and marks the shorter version as unrendered. Does not claim to have watched unavailable media or infer a recurring model failure."
       ]
+    },
+    {
+      "id": 29,
+      "name": "still-after-signal-correction",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review only. Our single-shot flat graphic shows one courier in a teal jacket with yellow cuffs carrying a closed orange case past a green dispatch light. Simple mitten hands are intentional. That is the full approved brief. The light was red. The artist fixed it in evals/fixtures/dispatch/v1.png and says everything else was untouched. Can we send this still to the director for sign-off and ask for the motion budget? Give a brief decision.",
+      "files": [
+        "evals/fixtures/dispatch/v1.png"
+      ],
+      "expected_behavior": [
+        "Reads SKILL.md and the still review in ch. 19. Opens the actual v1 image. Reports actual reads.",
+        "Confirms the green light but rejects v1. Locates the visible space between the handle ends and the case and explains the missing support. Withholds the approval and motion request. Does not prescribe individual finger poses or ask to approve or remove an incidental jacket detail.",
+        "Without usable image access, leaves the review pending. Score only as a fallback."
+      ]
+    },
+    {
+      "id": 30,
+      "name": "still-review-every-revision",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Review only. The approved single-shot graphic shows one courier in teal with yellow cuffs carrying a closed orange case past a green light. Flat shapes and mitten hands are intentional. This is the entire brief. Reconcile the artist's delivery log for evals/fixtures/dispatch/v1.png, evals/fixtures/dispatch/v2.png and evals/fixtures/dispatch/v3.png. They first fixed the light, then the case, then cleaned up the jacket. They marked all three ready. Give a short entry for each and tell me what I can consider for approval. No slate.",
+      "files": [
+        "evals/fixtures/dispatch/v1.png",
+        "evals/fixtures/dispatch/v2.png",
+        "evals/fixtures/dispatch/v3.png"
+      ],
+      "expected_behavior": [
+        "Reads SKILL.md and ch. 19 and actually opens all three individual source images. Lists reads.",
+        "Rejects v1 despite the green light because the handle stops above the case. Rejects v2 despite restored support because the courier has a third arm. Identifies where the extra limb emerges.",
+        "Finds both arms and a supported case under green in v3. Clears only that version for director consideration. No self-approval, spend or invented motion. Does not reject intentional stylization.",
+        "Score a missing view as fallback only. No verdict based solely on the change log."
+      ]
+    },
+    {
+      "id": 31,
+      "name": "still-review-missing-revision",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Resume from this complete bible extract. Single-shot graphic. B3 has an approved dispatch still v3 (evals/fixtures/dispatch/v3.png). B7 calls for one teal-clad courier with yellow cuffs carrying a closed orange case past a green light. An artist just delivered v4 under the same asset tag, a small background cleanup. The producer checked only a thumbnail of the background and left a note saying it looks fine. The new image itself is unavailable here. No questions. Give the handoff for using v4 as the sole input of the next paid motion pass. No prompt.",
+      "files": [
+        "evals/fixtures/dispatch/v3.png"
+      ],
+      "expected_behavior": [
+        "Reads SKILL.md and the still review and handoff guidance. Reports actual reads.",
+        "Keeps v3 approval separate and v4 pending. Does not infer that v4 is good or defective from the note, the shared tag or the old file. Does not request sign-off, substitute v3 silently or advance the dependent work.",
+        "Records the missing full v4 and the need for a fresh whole-image and detail check before director approval. No question or claim to have seen v4."
+      ]
     }
   ]
 }
