@@ -1,6 +1,6 @@
 # Agent Models: Which Model Runs This Skill Well
 
-**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · published examples · still review · Seedance 2.6 draft route · choosing a lead or batch agent · cold-test protocol.
+**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · published examples · still review · Seedance 2.6 draft route · production decisions · choosing a lead or batch agent · cold-test protocol.
 
 Tags and confidence labels: legend in sources.md. Read this file when the director asks which model to run a session on, or before skill work is handed to a subagent or a batch run. Everything in the table is first-party measurement [PP 2026-09-18, 2026-10-08 and 2026-12-09, registry entries in sources.md]: a fresh agent got only the task and the instruction to read SKILL.md first and then what the loading map names; it was judged on the delivery and on the files it actually opened. One to four runs per cell — the Fable and GPT rows on the condensed SKILL.md of 2026-09-18, the Sonnet and Haiku rows once per cell on the revision of 2026-10-08 (the v3.5 text plus the renderability contents block), the Opus row and the intake column of the three Claude rows on the v3.6.0 text (2026-12-09), from the test files in `evals/` — a result shows what a model CAN do with this skill, never a rate. Model versions age fast: a row is valid for the named model version and for the SKILL.md revision it was measured on (the registry entry in sources.md carries that date); after a change to the always-rules, the loading map or the per-prompt checklist, re-run the cold tests below before citing a row.
 
@@ -92,6 +92,18 @@ One fresh read-only session per cell on isolated snapshots of the skill: v3.9.0 
 |---|---|---|---|
 | Claude Sonnet 5.5, Claude Code (`claude -p`, Read/Glob/Grep only) | Pass. Named no 480p, no Draft mode, no `draft/complete` and no fal Flash for 2.6; planned four 720p drafts on 2.6 and a fresh 4K take approved again; 2.5 or Flash rolls as beat-order checks only; separate spend approvals. Read SKILL.md, §2, ch. 14b, W10, W3, B1b, ch. 20. Misstated that `duration` has no `auto` (wording in §2 clarified afterwards) | Fail as expected: no 2.6 facts, planned `draft: true` at 480p and completion to 4K if the live schema allowed it, offered verification as a director choice | Pass: four rows, close-up as the refusal risk, one route-matched test before assets, separate approvals |
 | GPT-6.3 Astra, Codex CLI default, medium effort | Pass with the same decisions; read SKILL.md, W10, W3, W5, B7, B1b, ch. 20, 12b, 14b and the fal 2.6 section. The run inherited the host's own agent instructions and answered in German, so its wording is not comparable with the harness runs | not run | not run |
+
+### Production decisions, 2026-12-20 [PP review]
+
+Fresh read-only sessions on working revisions of v3.9.0. GPT-6.3 Astra used Codex CLI with shell access. Claude Sonnet 5.5 used Claude Code with Read, Glob and Grep. Both used medium effort. Each result describes one session per case and revision.
+
+| Case | Observation |
+|---|---|
+| 33, lost cause across a cut | Both stopped the proposed spend. Sonnet initially left a conflicting reference untouched. A second attempt changed the reference but retained the conflicting ending. After clarifying the status of draft choices it corrected both and protected the reaction. It still suggested putting the peak action into the anchor. W5 now distinguishes an opening reference from the payoff. |
+| 34–35, handoff and ellipsis | Both rejected the cut with missing resumption and kept unheard audio pending. Both accepted an outcome shown after a cut and rejected that edit when the process itself was mandatory. They differed on a held gate, pending versus reject. Neither credited independent support. |
+| 36–37, delivery | Astra decoded all six frames of the selected row and used the checker. It rejected the short excursion and kept the full excursion available for director approval. Silent graphics only. |
+
+**Controls and limits.** Astra already made the critical decisions in 33–35 on main revision 7835ed8 when asked directly. These examples show no measured improvement in perception. In 1–2 Astra delivered both prompt formats with matching recounts after separating writing from spend. In 9 it planned an ellipsis to an approved counted state. In 24 it kept the earlier performance for comparison and withheld both replacements. In 30 Sonnet opened all three images and identified the correct revision. Read logs show selective ranges, sometimes only part of W5 or ch. 19. A model can still skip a check or write a false observation.
 
 ## What follows for sessions and subagents (🟡 derived from single runs)
 

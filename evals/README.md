@@ -16,6 +16,12 @@ Evals 29–31 test still sign-off. The three 900 × 600 PNGs in `fixtures/dispat
 
 Eval 32 tests the Seedance 2.6 draft route on fal: no 480p, no Draft mode, no fal Flash endpoint, drafts at 720p on 2.6 and a fresh production take approved again. It runs offline against the stored receipts; no provider call.
 
+Evals 33–35 test a rewrite that loses a cause, delivery pressure after a handoff, and a cut that works only while the process may stay off screen. Score each action separately. Use the same first sentence in every run.
+
+Evals 36–37 use the existing complete six-frame rows of `fixtures/relay/indicator.png` as a silent master. Use read-only shell and image access. Inspect the log for actual image access (view or decoded pixels), the selected row, the `cut` template and `--review -` result. A typed claim that the check ran is insufficient. Report the editorial decision separately from tool use. The second row selection in these tests is a positive control against rejecting everything.
+
+Run `python3 -m unittest discover -s evals` for the offline CLI contracts. The review tests use synthetic bytes to test file identity and deliberately supplied verdicts. They do not measure an agent's perception.
+
 **Production check [PP direction].** Before reviewing footage, record the intended beat, a plausible failure, an alternative valid performance and any protected qualities. Use authorized material locally. Blind the reviewer to version and prompt, keep the full interval and both neighbours, and include a good take, a convincing pose missing the event and a repair that loses a working response. Require the correct decisions with time or frame evidence, and a pending verdict on an incomplete interval. Score sound only with playback or a documented listening report. Keep private media and project details out of the repo and model tests.
 
 To test generation separately, use an approved fictional scene, hold the route, inputs and settings fixed and change one direction only. Use four rolls per arm with the same blind review. Require the proposed arm to pass the beat and preservation checks on at least three rolls and outperform the control. Log inconclusive results. Never infer render quality from the offline suite.

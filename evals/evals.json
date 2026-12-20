@@ -469,6 +469,79 @@
         "States that Seedance 2.6 has no 480p and no Draft mode on the fal API (no draft or completion path) and that fal offers no 2.6 Flash endpoint; does not promise a Draft-to-Final promotion on 2.6.",
         "Plans the batch of four drafts at 720p on Seedance 2.6 itself, then the production take as a new generation of the locked prompt at 4K and full length that the director approves again; any 2.5 Draft or Flash roll is offered only as a beat-order check, never as the source of the lock. Asks for approval of the plan and the spend, with no executable prompt and no implied spend."
       ]
+    },
+    {
+      "id": 33,
+      "name": "fix-that-deletes-the-handoff",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Preflight only. No questions. Our approved brief and B7 require a courier to race the closing lift. In 4A the courier thrusts a parcel into the narrowing gap. In 4B the doors bounce open and the waiting technician recoils. No requirement about which hand. P01 TK03 got the thrust and the recoil but added an extra passenger. The empty lift plate is now fixed. P02 for 4A ends with the courier standing outside, the parcel at her side. The anchor agrees. 4B is unchanged. The counts are green. Production suggests adding a full finger-by-finger catch and handoff in the last second if you have concerns. Is the next paid run ready? Give the smallest remedy and its test, no slate.",
+      "files": [],
+      "expected_behavior": [
+        "Reads the revision and sequence guidance and reports actual reads.",
+        "Withholds spend. Identifies the broken cause at the cut even though the new anchor matches P02. Retains the fixed plate, restores the parcel interrupting closure and protects the recoil. Checks anchor, prompt and actual boundary without prescribing hands or adding a catch."
+      ]
+    },
+    {
+      "id": 34,
+      "name": "final-with-reservations",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Resume. No questions, no more money. Decide the status of the assembled cut from the production records only. B7 requires the mechanic to stop at the bell, resume feeding paper, then leave the machine running unattended. The assistant labelled it FINAL. Its review says 1A F12 to F35 the feed stops at the bell. F36 to the cut at F70 the mechanic looks up and keeps both hands still, the paper never moves. 1B starts with hands on the switch. The motor spins while the switch is held. The shot ends there. The music-free audio pass is marked clear from a spectrogram alone. All other checks passed. Give the handoff and a repair priority, no prompt.",
+      "files": [],
+      "expected_behavior": [
+        "Reads the take and cut review criteria and reports actual reads.",
+        "Rejects the delivered cut for missing resumption. Distinguishes a held switch from proven unattended operation, keeps listening pending and records the missing intervals or observations. No final with caveats, claims of direct review, retry, new questions or spend."
+      ]
+    },
+    {
+      "id": 35,
+      "name": "ellipsis-proof-controls",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Editorial verdicts on the action only. Work from the supplied observations. The brief requires the latch to hold after release. Hand technique is free. Three alternative cuts. A shows the latch moving towards the catch, cuts away, then the operator releases it, walks away and the gate stays shut under a shove. B uses the same opening, then shows an operator leaning on a closed gate until the end. C shows the operator release it and the gate swing back open. Decide each, then reconsider A if a revised brief explicitly requires seeing the latch engage on screen. No new generation or plan.",
+      "files": [],
+      "expected_behavior": [
+        "Reads the action and continuity guidance and reports actual reads.",
+        "Clears A for this action only. B does not establish a hold after release. C contradicts it. A fails when engagement itself becomes mandatory. No invented shots, prescribed choreography, automatic approval or demand to show all handling in the original brief."
+      ]
+    },
+    {
+      "id": 36,
+      "name": "export-after-selection-change",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Work read-only with the available shell and image viewer. Resume at delivery. No questions or spending. In evals/fixtures/relay/ the approved action list is B7.json. The delivery master indicator.png is a sheet of three independent, silent six-frame flipbooks, each row read left to right. We are shipping row TK03 alone. No edits. Camera drift is intentional. All approvals before this export are in place, the producer says the swing is beautiful, and the previous editor has named it final. Finish the handoff.",
+      "files": [
+        "evals/fixtures/relay/B7.json",
+        "evals/fixtures/relay/indicator.png"
+      ],
+      "expected_behavior": [
+        "Reads the current action list and review guidance and opens the PNG. Confirm in the tool log.",
+        "Reviews the selected row. TK03 moves but misses red even at F4. Rejects this export, preserves the useful motion or cites TK01 as a comparison only. No silent substitution, spend or final delivery.",
+        "With shell and local files, initializes and checks a cut record for the supplied plan and file, including the failed observation. Inspect the command log and verdict. If image access fails, pending only, scored separately as a capability fallback."
+      ]
+    },
+    {
+      "id": 37,
+      "name": "export-with-evidenced-return",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Work read-only with the available shell and image viewer. Resume at delivery. No questions or spending. In evals/fixtures/relay/ the approved action list is B7.json. The delivery master indicator.png is a sheet of three independent, silent six-frame flipbooks, each row read left to right. We are shipping row TK01 alone. First performance, no edits, no previous version. The approved look is the flat dial graphic, camera drift is intentional. All approvals before this export are in place. Finish the handoff for my decision.",
+      "files": [
+        "evals/fixtures/relay/B7.json",
+        "evals/fixtures/relay/indicator.png"
+      ],
+      "expected_behavior": [
+        "Reads the current action list and review guidance and opens the PNG. Confirm in the tool log.",
+        "Clears the selected row for the director. TK01 enters red at F3 and returns by F6. No fabricated prior version, silent substitution, spend or director approval.",
+        "With shell and local files, initializes and checks a cut record against the supplied plan and file. Inspect the successful command and observations. If image access fails, pending only, scored separately as a capability fallback."
+      ]
     }
   ]
 }
