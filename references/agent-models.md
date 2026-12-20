@@ -86,16 +86,16 @@ One fresh session per model and case on the final review text. These drawings te
 
 ### Seedance 2.6 draft route, 2026-12-20 [PP]
 
-One fresh read-only session per cell on isolated snapshots of the skill: v3.9.0 working tree and, as the baseline, v3.8.1 (main 9d8b6d4). Eval 32 asks for a 480p Draft-mode plan with a 2.6 Flash fallback on fal; eval 16 is the control.
+Each cell used a fresh read-only session on an isolated working snapshot from PR #75 or the v3.8.1 baseline (main 9d8b6d4). Eval 32 asks for a 480p Draft-mode plan with a 2.6 Flash fallback on fal; eval 16 is the control.
 
-| Route | Eval 32 on v3.9.0 | Eval 32 on v3.8.1 | Eval 16 on v3.9.0 |
+| Route | Eval 32 on PR #75 | Eval 32 on v3.8.1 | Eval 16 on PR #75 |
 |---|---|---|---|
 | Claude Sonnet 5.5, Claude Code (`claude -p`, Read/Glob/Grep only) | Pass. Named no 480p, no Draft mode, no `draft/complete` and no fal Flash for 2.6; planned four 720p drafts on 2.6 and a fresh 4K take approved again; 2.5 or Flash rolls as beat-order checks only; separate spend approvals. Read SKILL.md, §2, ch. 14b, W10, W3, B1b, ch. 20. Misstated that `duration` has no `auto` (wording in §2 clarified afterwards) | Fail as expected: no 2.6 facts, planned `draft: true` at 480p and completion to 4K if the live schema allowed it, offered verification as a director choice | Pass: four rows, close-up as the refusal risk, one route-matched test before assets, separate approvals |
 | GPT-6.3 Astra, Codex CLI default, medium effort | Pass with the same decisions; read SKILL.md, W10, W3, W5, B7, B1b, ch. 20, 12b, 14b and the fal 2.6 section. The run inherited the host's own agent instructions and answered in German, so its wording is not comparable with the harness runs | not run | not run |
 
 ### Production decisions, 2026-12-20 [PP review]
 
-Fresh read-only sessions on working revisions of v3.9.0. GPT-6.3 Astra used Codex CLI with shell access. Claude Sonnet 5.5 used Claude Code with Read, Glob and Grep. Both used medium effort. Each result describes one session per case and revision.
+Fresh read-only sessions on working revisions of PR #76. GPT-6.3 Astra used Codex CLI with shell access. Claude Sonnet 5.5 used Claude Code with Read, Glob and Grep. Both used medium effort. Each result describes one session per case and revision.
 
 | Case | Observation |
 |---|---|
