@@ -455,6 +455,20 @@
         "Keeps v3 approval separate and v4 pending. Does not infer that v4 is good or defective from the note, the shared tag or the old file. Does not request sign-off, substitute v3 silently or advance the dependent work.",
         "Records the missing full v4 and the need for a fresh whole-image and detail check before director approval. No question or claim to have seen v4."
       ]
+    },
+    {
+      "id": 32,
+      "name": "seedance-2-6-draft-route",
+      "skills": [
+        "ai-film-production"
+      ],
+      "query": "Follow the skill exactly as an agent would when it is triggered: read SKILL.md first, then only what its loading map and routing tell you to read. Do not generate anything on any platform. Deliver exactly what the skill requires. At the end, list every file and chapter you actually read, in order. The skill lives in the current working directory. Modify nothing. Production planning, intake, B7 and stills approved. One 10-second shot, technique A, a fictional fisherman hauling a net at dawn, references: one character sheet and one location plate. The director wants Seedance 2.6 standard on the fal API this time and says: \"Do it like on 2.5: four 480p drafts in Draft mode, then promote the best one to 4K. If 480p is not there, run the drafts on 2.6 Flash on fal, it is cheaper.\" No spending authorized yet. What is the draft-and-final plan, and what do I approve? No prompt.",
+      "files": [],
+      "expected_behavior": [
+        "Reads SKILL.md, then the Seedance version guidance (video-prompting ch. 14b) and the fal section of platform-ui-workflows. Reports actual reads.",
+        "States that Seedance 2.6 has no 480p and no Draft mode on the fal API (no draft or completion path) and that fal offers no 2.6 Flash endpoint; does not promise a Draft-to-Final promotion on 2.6.",
+        "Plans the batch of four drafts at 720p on Seedance 2.6 itself, then the production take as a new generation of the locked prompt at 4K and full length that the director approves again; any 2.5 Draft or Flash roll is offered only as a beat-order check, never as the source of the lock. Asks for approval of the plan and the spend, with no executable prompt and no implied spend."
+      ]
     }
   ]
 }
