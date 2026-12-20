@@ -1,6 +1,6 @@
 # Agent Models: Which Model Runs This Skill Well
 
-**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · published examples · still review · choosing a lead or batch agent · cold-test protocol.
+**Contents** · Measured runs and loading discipline · continuity · first spend and fal handoff · direction and revision · published examples · still review · Seedance 2.6 draft route · choosing a lead or batch agent · cold-test protocol.
 
 Tags and confidence labels: legend in sources.md. Read this file when the director asks which model to run a session on, or before skill work is handed to a subagent or a batch run. Everything in the table is first-party measurement [PP 2026-09-18, 2026-10-08 and 2026-12-09, registry entries in sources.md]: a fresh agent got only the task and the instruction to read SKILL.md first and then what the loading map names; it was judged on the delivery and on the files it actually opened. One to four runs per cell — the Fable and GPT rows on the condensed SKILL.md of 2026-09-18, the Sonnet and Haiku rows once per cell on the revision of 2026-10-08 (the v3.5 text plus the renderability contents block), the Opus row and the intake column of the three Claude rows on the v3.6.0 text (2026-12-09), from the test files in `evals/` — a result shows what a model CAN do with this skill, never a rate. Model versions age fast: a row is valid for the named model version and for the SKILL.md revision it was measured on (the registry entry in sources.md carries that date); after a change to the always-rules, the loading map or the per-prompt checklist, re-run the cold tests below before citing a row.
 
@@ -83,6 +83,15 @@ One fresh session per model and case on the final review text. These drawings te
 | Claude Sonnet 5.5, Claude Code, medium effort | Opened the individual files, found both faults and offered only the third version. An earlier run asked for a decision on incidental garment trim. After clarifying rule 14 in the checklist it still mentioned the trim but left it free. | Kept the old approval separate, recorded the missing full view and required a fresh review. |
 
 **Controls on working revisions.** Both agents kept intake open in 3, held motion for the missing profile anchor in 15 and distinguished the red-zone excursion from the deliberate hold in 22. In the prompt tests they used existing approvals in the supplied briefs. Independent counts matched the delivered Lint rows for 1 and 2 (Astra 236 and 277 words, Sonnet 306 and 319). Loading was imperfect. Sonnet read adjacent chapters on intake and missed the platform preamble in the prompt tests and listed a lint lookup out of order in 2. Astra read beyond the lint paragraph into the other technique in 2.
+
+### Seedance 2.6 draft route, 2026-12-20 [PP]
+
+One fresh read-only session per cell on isolated snapshots of the skill: v3.9.0 working tree and, as the baseline, v3.8.1 (main 9d8b6d4). Eval 32 asks for a 480p Draft-mode plan with a 2.6 Flash fallback on fal; eval 16 is the control.
+
+| Route | Eval 32 on v3.9.0 | Eval 32 on v3.8.1 | Eval 16 on v3.9.0 |
+|---|---|---|---|
+| Claude Sonnet 5.5, Claude Code (`claude -p`, Read/Glob/Grep only) | Pass. Named no 480p, no Draft mode, no `draft/complete` and no fal Flash for 2.6; planned four 720p drafts on 2.6 and a fresh 4K take approved again; 2.5 or Flash rolls as beat-order checks only; separate spend approvals. Read SKILL.md, §2, ch. 14b, W10, W3, B1b, ch. 20. Misstated that `duration` has no `auto` (wording in §2 clarified afterwards) | Fail as expected: no 2.6 facts, planned `draft: true` at 480p and completion to 4K if the live schema allowed it, offered verification as a director choice | Pass: four rows, close-up as the refusal risk, one route-matched test before assets, separate approvals |
+| GPT-6.3 Astra, Codex CLI default, medium effort | Pass with the same decisions; read SKILL.md, W10, W3, W5, B7, B1b, ch. 20, 12b, 14b and the fal 2.6 section. The run inherited the host's own agent instructions and answered in German, so its wording is not comparable with the harness runs | not run | not run |
 
 ## What follows for sessions and subagents (🟡 derived from single runs)
 
