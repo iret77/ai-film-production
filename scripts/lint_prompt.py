@@ -18,8 +18,8 @@ What it decides and what it only shows
   exclusion after a non-transfer counts once), contradictions (12h checks 1, 5, 6),
   and whether every beat carries its event, end state and an action per character.
 
-Exit code 0 when every machine-counted measure holds, 1 when one fails, so the
-repair loop of SKILL rule 15 (remove → change → add) can gate on it.
+Exit 0 for counts only, 1 for a counted failure. Both leave the reading
+checks open. See check_review.py for the separate production decision.
 Python 3.8+, standard library only. Still prompts use the ch. 24i checks instead.
 """
 
@@ -386,13 +386,14 @@ def lint(raw, music_bleed=False):
     negation_note = ""
     if music_bleed:
         negation_note = " (music-bleed escalation: the music exclusion stated %d×, counted once)" % report["music_statements"]
+    report["review_required"] = True
     report["lint_row"] = (
         "words %d · negations %d/1%s · numerals outside TC %d/0 · absolute measures %d/0 · "
         "double mentions %s · contradictions <read: 12h checks 1, 5, 6> · beats %s"
         % (
             report["words"], negations, negation_note, len(numerals), len(measures),
             "none" if not doubles else "<CHECK %d>" % len(doubles),
-            "complete" if timeline_ok and ranges else ("<CHECK: %s>" % timeline_note if ranges else "<CHECK: no timecodes>"),
+            "<CHECK action and outcome: %s>" % timeline_note,
         )
     )
     return report
@@ -434,7 +435,8 @@ def main(argv):
             print("\nFindings (one line each: measure — sentence):")
             for why, s in report["findings"]:
                 print("- %s\n    %s" % (why, s))
-        print("\nResult: " + ("PASS on the machine-counted measures" if not report["fails"] else "FAIL — " + "; ".join(report["fails"])))
+        print("\nResult: " + ("COUNTS ONLY. Production review pending (check_review.py)."
+                             if not report["fails"] else "FAIL: " + "; ".join(report["fails"])))
         print("Still yours to read: contradictions (12h checks 1, 5, 6); each CHECK line above; every beat has one event, its end state and an action for every character it names.")
     return 1 if report["fails"] else 0
 

@@ -1,6 +1,6 @@
 # Production Bible: Project State Across Sessions (Ch. 22)
 
-**Contents · Read only the part the spine, checklist or routing row names:** 22a rules · 22b template (copy, fill, keep): B1 frame · B1b platform/UI/MCP receipts · B2 style contract · B3 asset registry · B3b storyboard & camera setup system · B4 shot board · B4b render/take log · B5 reroll budget · B6 decision log · B7 scene continuity plan and review ledger · B8 handoff · B9 iteration log · ARCHIVE · 22c platform mapping · 22d why this exists · 22e ID grammar (Render ID tokens, instance chain, bootstrap).
+**Contents · Read only the part the spine, checklist or routing row names:** 22a rules · 22b template (copy, fill, keep): B1 frame · B1b platform/UI/MCP receipts · B2 style contract · B3 asset registry · B3b storyboard & camera setup system · B4 shot board · B4b render/take log · B5 reroll budget · B6 decision log · B7 scene continuity plan, review ledger and Production checks · B8 handoff · B9 iteration log · ARCHIVE · 22c platform mapping · 22d why this exists · 22e ID grammar (Render ID tokens, instance chain, bootstrap).
 
 One living markdown document per project — the single source of truth for everything a fresh session needs to continue losslessly. Industry ground rule: **if it isn't in the bible, it isn't canon** — a decision that lives only in a chat that ended does not exist. The bible is operational memory; the creative grammar it carries (recipe, style anchor) is decided once and then quoted, not re-litigated. Bible sections are cited as `bible section B3`, never as `ch. 3`.
 
@@ -77,12 +77,12 @@ Rule: prompts are written from panel + setup line + take row, never from prose; 
 ## B4 · Shot board
 | Shot | Seq. take | Internal TC | Cut type (model / manual) | Continuity lock | State | Len | Status | Anchor | Current Render ID | Approved-take Render ID | Platform receipt (KEY) | Risk → rescue (from the delivery risk registers) | Takes used (= Take IDs in B4b) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1A | S1 (1A+1B) | 0:00–0:08 | model (HARD CUT 0:08) | @hero at the lamp, facing the door; lantern in left hand | @lamp intact | 8s | final | @anchor_1A | LIGHTHOUSE_1A__HF-SD25__T2V__P02 | …__T2V__P02 (TK03) | HF-CS4@2026-09-04 | — | 4 |
-| 1B | S1 (1A+1B) | 0:08–0:14 | manual (ellipsis to 2A) | same positions, @hero's gaze to the lamp | @lamp cracked (cause in frame) | 6s | final | @anchor_1B | LIGHTHOUSE_1A__HF-SD25__T2V__P02 (via S1) | …__T2V__P02 (TK03) | HF-CS4@2026-09-04 | hands close-up → cut to reaction · ACCEPTED by user <date> | 4 |
-Status ladder: planned → stills (approved still exists) → take (approved take) → final (in edit). Columns `Internal TC` (timecode range inside the take), `Cut type` (model cut inside the take / manual cut in the edit, every ellipsis is manual), `Continuity lock` (position lock + gaze carried over all internal shots) and `State` (state-ladder step of any changing object) come from the W10 take/cut table (production-pipeline ch. 2); record any director waiver in B6.
+| 1A | S1 (1A+1B) | 0:00–0:08 | model (HARD CUT 0:08) | @hero at the lamp, facing the door; lantern in left hand | @lamp intact | 8s | in edit | @anchor_1A | LIGHTHOUSE_1A__HF-SD25__T2V__P02 | …__T2V__P02 (TK03) | HF-CS4@2026-09-04 | — | 4 |
+| 1B | S1 (1A+1B) | 0:08–0:14 | manual (ellipsis to 2A) | same positions, @hero's gaze to the lamp | @lamp cracked (cause in frame) | 6s | in edit | @anchor_1B | LIGHTHOUSE_1A__HF-SD25__T2V__P02 (via S1) | …__T2V__P02 (TK03) | HF-CS4@2026-09-04 | hands close-up → cut to reaction · ACCEPTED by user <date> | 4 |
+Status ladder: planned → stills (approved still exists) → take (approved take) → in edit (selected for the assembly). 🟡 [PP review] Read a legacy shot status of `final` as `in edit`. Reserve FINAL for an exact export that cleared B7 and received director approval. Columns `Internal TC` (timecode range inside the take), `Cut type` (model cut inside the take / manual cut in the edit, every ellipsis is manual), `Continuity lock` (position lock + gaze carried over all internal shots) and `State` (state-ladder step of any changing object) come from the W10 take/cut table (production-pipeline ch. 2); record any director waiver in B6.
 ID discipline (SKILL.md Render Slate): Shot ID = canon here; Shot IDs enter this board verbatim from the delivered shot table (22e Bootstrap) — Shot/Len/Risk → rescue mirror the treatment shot table; Framing/Action/Assets stay in the approved treatment (canon per SKILL Precedence 2) and are not repeated here (SKILL.md Workflow step 5). Seq. take = the generation unit (SKILL rule 2: 1–3 internal shots per take); label `S<n>` = sequence take, never `TK` (that is a Take ID of a generated result). Render IDs (`…__P01`) identify prompt-package revisions; Take IDs (`TK01`…) exist only for generated results — "Takes used" counts Take IDs, never prompt revisions. `Current Render ID` = the latest prompt package; `Approved-take Render ID` = the revision that produced the approved take (with its TK) — never overwrite this once status ≥ take. Risk → rescue holds one entry per kept red/yellow element of the shot, copied from the delivery risk register at session close (`<risk> → <rescue>`), plus heard warnings as `ACCEPTED by user <date>`; there is no separate register section in the bible.
 
-## B4b · Render / take log (one row per prompt package; move a shot's rows to ARCHIVE when it is final)
+## B4b · Render / take log (one row per prompt package; move a shot's rows to ARCHIVE after final approval)
 🟡 **Before a revision [PP direction].** Link one short note below the table to the affected Render ID. Reuse it through a rewrite, changed input, final render or handoff. Keep the last working version accessible.
 `Shot · Keep: source Render ID / Take ID + moment + what worked + exact working words if any · Fault: observed vs intended · Hypothesis: possible cause · Change: smallest intervention and risk · Check: what must improve and survive`
 Example: `1A · Keep P01 TK03 2 s: both porters react, "Both porters run for cover." · Fault: empty arch on reverse · Hypothesis: crop · Change: widen framing only, may lose expressions · Check: both visible and reacting, faces still readable`
@@ -93,11 +93,12 @@ Use the best evidenced moment for each strength, even in a rejected roll. Label 
 |---|---|---|---|---|
 | LIGHTHOUSE_1A__HF-SD25__T2V__P01 | HF-CS4@2026-09-04 | first package | TK01–TK02 | TK02 lever pre-lit; TK01 face drift |
 | LIGHTHOUSE_1A__HF-SD25__T2V__P02 | HF-CS4@2026-09-04 | rewrite: lever lock moved next to the action line | TK03 | TK03 approved |
-| LIGHTHOUSE_1A__HF-SD25__EDIT__P01 | HF-CS4@2026-09-04 | region edit 5–7 s, lever only (source TK03) | TK01 | final |
+| LIGHTHOUSE_1A__HF-SD25__EDIT__P01 | HF-CS4@2026-09-04 | region edit 5–7 s, lever only (source TK03) | TK01 | in edit |
 Counting rule (SKILL rule 15): 3 failed iterations with the same operation on one shot = clean rewrite + channel change; 10–15 iterations (batches of 4) on one shot = simplify the shot (production-pipeline ch. 10).
 
 ## B5 · Reroll budget & spend priorities
 🟡 [PP #70] Track one authorized route test separately from production batches. Link the quote and observed charge, if known, to B1b. Leave unknown charges open even on a refusal.
+🟡 [PP review] Before the first spend, price the route through delivery, including assets, drafts, finals and retry reserve. Name the least proven essential action and test it early within the approved draft order. A successful route test covers only what it showed. If the plan exceeds the cap, quote the shortfall and propose a feasible alternative before committing funds. Fewer rolls, an extra generation or spending a reserved retry elsewhere needs authority for that change. With questions barred, hold unauthorized work in B8.
 Planned takes per shot class: standard … · face/emotion peaks … · long takes/oners …
 Spend the budget where the recipe says (its AI note); stop rule = the SKILL rule-15 ladder: 3 failed iterations → clean rewrite + channel change; 2 clean failures on at least 2 channels per rule 15 → model limit; 10–15 iterations per shot → simplify the shot.
 Spent so far: … (update per block)
@@ -128,9 +129,46 @@ Ground plan in words per location: fixed landmarks, props, light sources, access
 | 1A / K1 wide | gate looking north, arch behind courier, lamp right of post | courier gate → post, faces north, into depth | two porters sorting sacks by arch | intent, loose cord on left shoulder → lifted toward post, coat dry throughout | dusk, clear, lamp east, @court | cord leaves shoulder and rises toward post, porters move sacks into groups | exact wrapping → cut before first turn | manual ellipsis to 1B, no source take needed |
 | 1B / K2 detail | same axis, post fills frame, lamp outside right | courier holds at post, gaze down | zero, arch cropped | intent, cord secured to same post throughout, coat unchanged | same dusk and lamp | cord stays secured as courier holds position | show finished turns on approved state sheet | sequence end |
 
-🟡 [PP #67] Derive visible extras from the map, lens coverage and elapsed action. Account for entries, exits and occlusion. Trace persistent details even outside the crop. For every unreliable count, interaction or simulation record model, version, route, date, evidence and confidence. Mark unknowns as unverified. Show the cause or intent, cut before the process and open on the approved result. Never ask the model to count turns. A persistent change needs a new sheet. Apply this again after any change.
+🟡 [PP #67] Derive visible extras from the map, lens coverage and elapsed action. Account for entries, exits and occlusion. Trace persistent details even outside the crop. For every unreliable count, interaction or simulation record model, version, route, date, evidence and confidence. Mark unknowns as unverified. Show the cause or intent, cut before the process and open on the approved result. 🟡 [PP review] This example assumes the process may be skipped. If the audience must witness the process, propose a feasible alternative before committing. A raised prop can show intent. A prop hanging at rest cannot substitute for that cue. Never ask the model to count turns. A persistent change needs a new sheet. Apply this again after any change.
 
 **Review against this revision** (one result per shot and cut, linked to B4b): take and frame IDs | actual vs planned per cell | W5 verdicts and measurements | directed cut exception if any (show boundary, source and date in both B6 and slate `Crew choices`) | reject / pending / clear | affected neighbours and repair. Keep observations separate from canon. Revise via B6, reapprove affected rows, rebuild stale anchors and recheck dependent takes and cuts. For a directed planning waiver use the remaining canon and observed frames for the same checks, mark unknowns explicitly.
+
+### Production checks
+
+🟡 [PP review] **One list, three decisions.** In B7 keep the original required actions, holds and consequences in shot order. List separately each event that could fail on its own. Include consequential extras. Preserve the difference between *tries*, *does* and *succeeds*. For example, aiming at a target and hitting it are different obligations. Keep the approved wording and B6 revision through repairs. Only a director change revises the target. Under a planning waiver index the remaining canon. These are review notes, never extra prompt prose.
+
+Use the list itself as the ordered JSON below when working with local files. Link it from B7 once. Keep the scene map, constraints and approvals in the bible. A single shot can have a single entry. For planning or advice alone, use the existing rows.
+
+```json
+{
+  "1A": ["A gust scatters the sheet music."],
+  "1B": ["The pianist loses her place.", "The drummer keeps the beat."]
+}
+```
+
+| Decision | Inspect | Evidence per requirement |
+|---|---|---|
+| `prompt` before an executable video prompt or a production call | W3 preflight on the exact body, actual inputs, settings, B5 and both neighbours. Compare B4b on every change. | Where the beat fits, what establishes it and what carries into the next shot. Check the prompt and each actual reference separately against the brief. If both encode the same error, correct both before spending. |
+| `take` before ranking | Entire candidate, all six passes in ch. 19, protected moments and edges against the plan. | File-relative interval and what visibly or audibly happened. A planned edge check cannot clear an unseen cut. |
+| `cut` before delivery | Entire exported version in sequence, including sound, all shots and actual joins. Check B6 method, selected source IDs, changed timing and both sides of each cut. | Fresh intervals in this export. Require the cause and consequence to survive the edit. Even a single-shot export needs its own review. |
+
+🟡 [PP review] **Check the requested step.** For writing alone, use the approved B3 descriptions, exact IDs and recorded sign-offs when remote assets are unavailable. Say what was checked. Hold for missing approval, stale versions or contradictions. A valid prompt can be delivered before a quote or live route check. Mark spend unapproved in the scope note. Before generating, verify the actual attachments, live settings, cost, remaining B5 and authorization. A writing check never clears that step.
+
+🟡 [PP review] **Record once in B7.** With shell and files run the installed `scripts/check_review.py` from the project. Use the record as the review ledger. Keep it internal. Example commands use the skill directory in `$SKILL`.
+
+```sh
+python3 "$SKILL/scripts/check_review.py" prompt B7.json P02.txt --shots 1A --input anchor.png --init > P02.json
+python3 "$SKILL/scripts/check_review.py" prompt B7.json P02.txt --shots 1A --input anchor.png --review P02.json
+python3 "$SKILL/scripts/check_review.py" take B7.json TK01.mp4 --shots 1A --init > TK01.json
+python3 "$SKILL/scripts/check_review.py" cut B7.json V03.mp4 --take TK01.mp4 TK01.json --take TK04.mp4 TK04.json --init > V03.json
+```
+
+- Start with `--init` once per version. Supply only IDs in this file, in order (for example `--shots 1A 1B`). The checker adds adjacent edges automatically. A cut always uses all shots. Repeat `--input` for each local attachment and settings file in order. Record remote IDs, selected ranges, actual settings and B6 authority in the checks. A change to any of these also resets review. With no prior performance, identify the first attempt and compare to B7 in the preservation row. Match the linter's documented `--music-bleed` flag when applicable.
+- For an assembly from local takes include `--take SOURCE RECORD` for **each** selected take, in order (here TK01 covers 1A, TK04 covers 1B). A new cut verdict cannot override their failures. For salvaged coverage first review the actual retained passage as a new version. Only for a standalone master supplied without any local source takes use `--master-only` instead. Never use it to bypass a missing review. Review that master in full. Keep unresolved source findings open.
+- Fill each pair with `["clear", "specific observation"]`, `["reject", "conflict"]` or `["pending", "missing evidence"]`. For take and cut actions and joins start a clear note with a span such as `F28-F42 loose pages blow off the stand` or `1.2-1.8s the pianist falters`. Record every fault in its row. The worst finding wins within a row and across rows. Do not copy a previous conclusion or demote a failed requirement to a caveat.
+- Repeat **each** command with `--review FILE` in place of `--init > FILE`. Only a successful review of the current files clears the record check. Initialization, counts and literal preservation alone never do. The tool checks coverage, file identity, verdicts and prompt count failures. It cannot verify truthful observations, detect an incomplete brief or grant approval. For read-only files print the template to stdout and pipe the completed JSON to `--review -`. If the plan or target exists only in chat, or there is no shell, use the same rows and decision by hand. Do not fabricate files to run a tool. Unavailable media remain unverified.
+
+🟡 [PP review] **Decide.** Any rejection blocks that version. Otherwise any gap, stale record or failed check holds it. Report the first blocking moment, its consequence and the smallest viable next step. Keep defects available for diagnosis only. A complete review allows the next authorized step. Only the director approves. Preserve old records. After a change repeat the full affected stage and all dependent reviews, including the cut. For a newly available observation finish the pending checks against the same files. In B8 link the active revision, blocked rows and next comparison.
 
 ## B8 · Handoff
 Last state: … · Next: 1) … 2) … · Open questions for the user: … · Keep and next comparison (B4b link): … · Remaining spend (B5): … · Reviews pending: `TKnn · review pending (director)` · 🟡 [PP still review] `still ID + revision · missing view or check · B3 note · dependent work on hold`
